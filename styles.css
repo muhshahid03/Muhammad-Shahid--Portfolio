@@ -482,3 +482,6 @@ body { transition: background-color .4s ease, color .4s ease; }
 .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
 .to-top:hover { transform: translateY(-3px); }
 @media (max-width: 560px) { .contact-list li { grid-template-columns: 1fr auto; } .contact-list .label { grid-column: 1 / -1; } }
+
+.facets { opacity: 1; }
+.hero .eyebrow { color: #8fa6c9; }

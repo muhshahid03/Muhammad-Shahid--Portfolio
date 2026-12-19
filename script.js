@@ -70,7 +70,7 @@ document.querySelectorAll(".copy").forEach(function (b) {
   if (!cv || !cv.getContext) return;
   var ctx = cv.getContext("2d");
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var palette = [[255, 92, 138], [255, 209, 102], [106, 160, 255], [91, 224, 179], [179, 136, 255]];
+  var palette = [[10, 24, 46], [16, 38, 74], [24, 56, 108], [36, 78, 142], [18, 46, 90]];
   var cols = 16, rows = 7, pts = [], tris = [], W = 0, H = 0, mx = 0, my = 0, running = true;
   function seed() {
     pts = [];
@@ -97,7 +97,7 @@ document.querySelectorAll(".copy").forEach(function (b) {
       var p = [pts[tr[0]], pts[tr[1]], pts[tr[2]]];
       var cx = (p[0].x + p[1].x + p[2].x) / 3, cy = (p[0].y + p[1].y + p[2].y) / 3;
       var phase = (Math.sin(t * .0004 + cx * 5 + cy * 3 + tr[3] * 2) + 1) / 2;
-      var shade = .55 + tr[3] * .45;
+      var shade = .7 + tr[3] * .5;
       ctx.fillStyle = mix(phase, shade);
       ctx.beginPath();
       p.forEach(function (q, n) {
