@@ -161,4 +161,102 @@ document.querySelectorAll(".copy").forEach(function (b) {
   });
 })();
 
+// Filters: highlight roles by tool, and filter projects by tool.
+(function () {
+  function tagsOf(el) {
+    return Array.prototype.map.call(el.querySelectorAll(".tag-line span"), function (t) { return t.textContent.toLowerCase(); });
+  }
+  function matches(el, f) {
+    if (!f) return true;
+    f = f.toLowerCase();
+    return tagsOf(el).some(function (t) { return t.indexOf(f) !== -1; });
+  }
+  document.querySelectorAll(".filters").forEach(function (bar) {
+    var target = bar.getAttribute("data-filter-target");
+    var chips = bar.querySelectorAll(".chip");
+    chips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        var f = chip.getAttribute("data-f");
+        chips.forEach(function (c) { c.classList.toggle("is-on", c === chip); });
+        if (target === "jobs") {
+          document.querySelectorAll(".job").forEach(function (job) {
+            job.classList.toggle("is-dim", !matches(job, f));
+            job.querySelectorAll(".tag-line span").forEach(function (t) {
+              t.classList.toggle("is-hit", !!f && t.textContent.toLowerCase().indexOf(f.toLowerCase()) !== -1);
+            });
+          });
+        } else {
+          var items = document.querySelectorAll("#projects .project, #projects .card");
+          var shown = 0;
+          items.forEach(function (it) {
+            var ok = matches(it, f);
+            it.hidden = !ok;
+            if (ok) { shown++; if (it.animate) it.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 350, easing: "ease-out" }); }
+          });
+          var pair = document.querySelector("#projects .pair");
+          if (pair) pair.hidden = !Array.prototype.some.call(pair.children, function (c) { return !c.hidden; });
+          var count = document.getElementById("proj-count");
+          if (count) count.textContent = f ? "Showing " + shown + " of " + items.length : "";
+        }
+      });
+    });
+  });
+})();
+
+// Back to top button.
+(function () {
+  var b = document.getElementById("to-top");
+  if (!b) return;
+  addEventListener("scroll", function () { b.classList.toggle("is-shown", scrollY > 700); }, { passive: true });
+  b.addEventListener("click", function () { scrollTo({ top: 0, behavior: "smooth" }); });
+})();
+
 document.getElementById("year").textContent = new Date().getFullYear();
+
+// Project filter chips.
+(function () {
+  var chips = document.querySelectorAll(".chipf");
+  var items = document.querySelectorAll("#projects [data-cat]");
+  var pair = document.getElementById("pair");
+  chips.forEach(function (c) {
+    c.addEventListener("click", function () {
+      var f = c.dataset.filter;
+      chips.forEach(function (o) { o.classList.toggle("is-on", o === c); });
+      items.forEach(function (it) { it.hidden = !(f === "all" || it.dataset.cat === f); });
+      if (pair) pair.hidden = !pair.querySelector("[data-cat]:not([hidden])");
+    });
+  });
+})();
+
+// Collapsible experience cards (all open by default).
+(function () {
+  document.querySelectorAll(".job-body").forEach(function (body) {
+    var title = body.querySelector("h3"), where = body.querySelector(".where");
+    if (!title || !where) return;
+    var head = document.createElement("div");
+    head.className = "job-head";
+    title.parentNode.insertBefore(head, title);
+    head.appendChild(title);
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "job-toggle"; btn.textContent = "Hide details"; btn.setAttribute("aria-expanded", "true");
+    head.appendChild(btn);
+    var more = document.createElement("div"), inner = document.createElement("div");
+    more.className = "job-more"; inner.className = "job-inner"; more.appendChild(inner);
+    while (where.nextSibling) inner.appendChild(where.nextSibling);
+    where.parentNode.insertBefore(more, where.nextSibling);
+    btn.addEventListener("click", function () {
+      var closed = more.classList.toggle("is-closed");
+      btn.textContent = closed ? "Show details" : "Hide details";
+      btn.setAttribute("aria-expanded", String(!closed));
+    });
+  });
+})();
+
+// Back to top button.
+(function () {
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "to-top"; b.setAttribute("aria-label", "Back to top"); b.textContent = "↑";
+  document.body.appendChild(b);
+  b.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+  addEventListener("scroll", function () { b.classList.toggle("show", scrollY > 700); }, { passive: true });
+})();
