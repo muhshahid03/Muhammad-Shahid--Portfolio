@@ -359,3 +359,6 @@ body { transition: background-color .4s ease, color .4s ease; }
   .topbar nav::-webkit-scrollbar { display: none; }
   .brand { font-size: 17px; padding: 2px 6px; }
 }
+
+.hero { padding-bottom: 72px; }
+.edu-row { grid-template-columns: 1fr; }
