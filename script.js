@@ -128,7 +128,7 @@ document.querySelectorAll(".copy").forEach(function (b) {
       });
     });
   }, { rootMargin: "-45% 0px -50% 0px" });
-  ["experience", "projects", "skills", "about", "contact"].forEach(function (id) {
+  ["experience", "projects", "skills", "about", "services", "contact"].forEach(function (id) {
     var el = document.getElementById(id);
     if (el) io.observe(el);
   });
