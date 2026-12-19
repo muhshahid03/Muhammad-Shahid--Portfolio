@@ -260,3 +260,34 @@ document.getElementById("year").textContent = new Date().getFullYear();
   b.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
   addEventListener("scroll", function () { b.classList.toggle("show", scrollY > 700); }, { passive: true });
 })();
+
+
+// Typing effect for the role line under the name.
+(function () {
+  var el = document.getElementById("typed");
+  if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var roles = ["Data Analyst", "Power BI Dashboards", "SQL and Python Analysis", "E-commerce Data Management"];
+  var r = 0, c = roles[0].length, del = true;
+  function tick() {
+    var word = roles[r];
+    if (del) { c--; el.textContent = word.slice(0, c); if (c === 0) { del = false; r = (r + 1) % roles.length; } setTimeout(tick, 38); }
+    else { c++; el.textContent = roles[r].slice(0, c); if (c === roles[r].length) { del = true; setTimeout(tick, 1600); } else setTimeout(tick, 75); }
+  }
+  setTimeout(tick, 2600);
+})();
+
+// Contact form: builds an email in the visitor's own mail app (no server needed).
+(function () {
+  var f = document.getElementById("cform");
+  if (!f) return;
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = function (id) { return document.getElementById(id).value.trim(); };
+    var note = document.getElementById("fnote");
+    if (!v("cf-msg")) { note.textContent = "Please write a message first."; return; }
+    var body = v("cf-msg") + "\n\n" + (v("cf-name") ? "From: " + v("cf-name") + "\n" : "") + (v("cf-email") ? "Reply to: " + v("cf-email") : "");
+    var url = "mailto:muhshahid03@gmail.com?subject=" + encodeURIComponent(v("cf-subject") || "Portfolio enquiry") + "&body=" + encodeURIComponent(body);
+    note.textContent = "Opening your email app. If nothing opens, write to muhshahid03@gmail.com.";
+    window.location.href = url;
+  });
+})();
