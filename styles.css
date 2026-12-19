@@ -587,3 +587,4 @@ a.bubble:hover { transform: translateY(-2px) scale(1.06); filter: brightness(1.1
 .clabel { display: block; font-weight: 700; color: var(--ink); text-decoration: none; }
 .clabel:hover { color: var(--accent); text-decoration: underline; }
 .csub { display: block; color: var(--muted); font-size: 14px; }
+.bubble.instagram { background: linear-gradient(135deg,#f58529,#dd2a7b 55%,#8134af); }
