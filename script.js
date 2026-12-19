@@ -1,0 +1,164 @@
+// Theme toggle: follows the system by default, remembers a manual choice when storage allows.
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById("theme-toggle");
+  try {
+    var saved = localStorage.getItem("theme");
+    if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+  } catch (e) {}
+  btn.addEventListener("click", function () {
+    var current = root.getAttribute("data-theme");
+    if (!current) current = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    var next = current === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+})();
+
+// Screenshot switcher for each project.
+document.querySelectorAll("[data-gallery]").forEach(function (project) {
+  var shot = project.querySelector(".main-shot");
+  var thumbs = project.querySelectorAll(".thumb");
+  thumbs.forEach(function (t) {
+    t.addEventListener("click", function () {
+      shot.src = t.dataset.src;
+      shot.alt = t.dataset.alt;
+      if (shot.animate) shot.animate([{ opacity: 0, transform: "scale(.985)" }, { opacity: 1, transform: "none" }], { duration: 350, easing: "ease-out" });
+      thumbs.forEach(function (o) { o.classList.toggle("is-on", o === t); });
+    });
+  });
+});
+
+// Copy buttons in the contact list.
+document.querySelectorAll(".copy").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var text = b.dataset.copy;
+    var done = function () {
+      b.textContent = "Copied";
+      setTimeout(function () { b.textContent = "Copy"; }, 1500);
+    };
+    try {
+      navigator.clipboard.writeText(text).then(done, function () { b.textContent = "Select text"; });
+    } catch (e) { b.textContent = "Select text"; }
+  });
+});
+
+// Gallery to detail transition: a full-screen dark view with a loading ring, then the project fades in.
+(function () {
+  var box = document.getElementById("detail");
+  if (!box || !box.showModal) return;
+  var q = function (id) { return document.getElementById(id); };
+  document.querySelectorAll("[data-gallery]").forEach(function (project) {
+    var shot = project.querySelector(".main-shot");
+    shot.addEventListener("click", function () {
+      q("d-title").textContent = project.querySelector(".project-body h3").textContent;
+      q("d-tags").innerHTML = project.querySelector(".tag-line").innerHTML;
+      q("d-text").textContent = project.querySelector(".project-body p:not(.tag-line)").textContent;
+      q("d-link").href = project.querySelector(".text-link").href;
+      q("d-img").src = shot.src;
+      q("d-img").alt = shot.alt;
+      box.showModal();
+      box.scrollTop = 0;
+    });
+  });
+  q("d-back").addEventListener("click", function () { box.close(); });
+})();
+
+// Low-poly colour facets behind the hero. Slowly shifting, nudged by the pointer.
+(function () {
+  var cv = document.getElementById("facets");
+  if (!cv || !cv.getContext) return;
+  var ctx = cv.getContext("2d");
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var palette = [[255, 92, 138], [255, 209, 102], [106, 160, 255], [91, 224, 179], [179, 136, 255]];
+  var cols = 16, rows = 7, pts = [], tris = [], W = 0, H = 0, mx = 0, my = 0, running = true;
+  function seed() {
+    pts = [];
+    for (var r = 0; r <= rows; r++) for (var c = 0; c <= cols; c++) {
+      pts.push({ x: (c + (Math.random() - .5) * .7) / cols, y: (r + (Math.random() - .5) * .7) / rows, z: Math.random() });
+    }
+    tris = [];
+    for (var r2 = 0; r2 < rows; r2++) for (var c2 = 0; c2 < cols; c2++) {
+      var i = r2 * (cols + 1) + c2, k = i + cols + 1;
+      tris.push([i, i + 1, k, Math.random()], [i + 1, k + 1, k, Math.random()]);
+    }
+  }
+  function size() {
+    var r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  function mix(t, v) {
+    var f = t * (palette.length - 1), i = Math.floor(f), u = f - i, a = palette[i], b = palette[Math.min(i + 1, palette.length - 1)];
+    return "rgb(" + [0, 1, 2].map(function (n) { return Math.round((a[n] + (b[n] - a[n]) * u) * v); }).join(",") + ")";
+  }
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    tris.forEach(function (tr) {
+      var p = [pts[tr[0]], pts[tr[1]], pts[tr[2]]];
+      var cx = (p[0].x + p[1].x + p[2].x) / 3, cy = (p[0].y + p[1].y + p[2].y) / 3;
+      var phase = (Math.sin(t * .0004 + cx * 5 + cy * 3 + tr[3] * 2) + 1) / 2;
+      var shade = .55 + tr[3] * .45;
+      ctx.fillStyle = mix(phase, shade);
+      ctx.beginPath();
+      p.forEach(function (q, n) {
+        var x = (q.x + mx * q.z * .02) * W, y = (q.y + my * q.z * .02) * H;
+        n ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      });
+      ctx.closePath(); ctx.fill();
+    });
+  }
+  function loop(t) { if (running) draw(t); requestAnimationFrame(loop); }
+  seed(); size(); draw(0);
+  addEventListener("resize", function () { size(); draw(0); });
+  if (reduce) return;
+  addEventListener("pointermove", function (e) { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { running = en[0].isIntersecting; }).observe(cv);
+  requestAnimationFrame(loop);
+})();
+
+// Highlight the current section in the top bar.
+(function () {
+  var links = document.querySelectorAll(".topbar nav a");
+  if (!("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      links.forEach(function (a) {
+        a.setAttribute("aria-current", a.getAttribute("href") === "#" + en.target.id ? "true" : "false");
+      });
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  ["projects", "skills", "about", "contact"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) io.observe(el);
+  });
+})();
+
+// Pointer effects (fine pointers only, skipped when the visitor prefers reduced motion).
+(function () {
+  if (!matchMedia("(pointer: fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  // 3D tilt on project screenshots.
+  document.querySelectorAll(".main-shot").forEach(function (el) {
+    el.addEventListener("pointermove", function (e) {
+      var r = el.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      el.style.transform = "perspective(900px) rotateY(" + (x * 7).toFixed(2) + "deg) rotateX(" + (-y * 7).toFixed(2) + "deg) scale(1.015)";
+    });
+    el.addEventListener("pointerleave", function () { el.style.transform = ""; });
+  });
+
+  // Magnetic buttons: they lean toward the cursor.
+  document.querySelectorAll(".hero .btn, .topbar .theme-toggle").forEach(function (b) {
+    b.addEventListener("pointermove", function (e) {
+      var r = b.getBoundingClientRect();
+      var x = (e.clientX - (r.left + r.width / 2)) * 0.25;
+      var y = (e.clientY - (r.top + r.height / 2)) * 0.35;
+      b.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
+    });
+    b.addEventListener("pointerleave", function () { b.style.transform = ""; });
+  });
+})();
+
+document.getElementById("year").textContent = new Date().getFullYear();
