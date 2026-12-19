@@ -173,7 +173,7 @@ document.querySelectorAll(".copy").forEach(function (b) {
   }
   document.querySelectorAll(".filters").forEach(function (bar) {
     var target = bar.getAttribute("data-filter-target");
-    var chips = bar.querySelectorAll(".chip");
+    var chips = bar.querySelectorAll(".fchip");
     chips.forEach(function (chip) {
       chip.addEventListener("click", function () {
         var f = chip.getAttribute("data-f");
