@@ -43,18 +43,7 @@ const JOBS: Job[] = [
     ],
     tags: ["Power BI", "Excel", "E-commerce analytics"],
   },
-  {
-    when: "Apr 2025 to Jun 2025",
-    title: "Data Research Analyst",
-    where: "Programmer Force · Lahore, Pakistan · 3-month contract",
-    summary: "I built data for AML Watcher, Programmer Force's anti-money laundering product.",
-    bullets: [
-      "Scraped data from many different sources to add to the AML Watcher product.",
-      "Used Python libraries and data scraping tools to expand the data the product covers.",
-      "Gathered the scraped datasets in Google Sheets and organised them in a structured form.",
-    ],
-    tags: ["Python", "Web scraping", "Google Sheets"],
-  },
+
   {
     when: "Mar 2024 to Mar 2025",
     title: "Virtual Analyst",
