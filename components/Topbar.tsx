@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { NAV } from "@/lib/data";
 import { MoonIcon, SunIcon } from "./icons";
@@ -40,7 +41,9 @@ export default function Topbar() {
   return (
     <header className="topbar">
       <a className="brand" href="#top" aria-label="Muhammad Shahid Zafar, top of page">
-        <span className="logo">MSZ</span>
+        <span className="logo">
+          <Image src="/img/shahid.jpeg" alt="" width={40} height={40} sizes="60px" preload />
+        </span>
         <span className="brand-text">
           <b>Muhammad Shahid</b>
           <small>Data Analyst &bull; Power BI &bull; SQL</small>

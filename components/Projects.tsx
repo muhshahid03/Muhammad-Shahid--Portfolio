@@ -1,17 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import { forwardRef, useEffect, useRef, useState } from "react";
 import { CARD_PROJECTS, GALLERY_PROJECTS, matchesTags, type CardProject, type GalleryProject } from "@/lib/data";
 import { useOpenDetail } from "./DetailDialog";
 
 const ITEMS = [...GALLERY_PROJECTS, ...CARD_PROJECTS];
 const TAG_FILTERS = ["", "Power BI", "Python", "SQL"];
-const CAT_FILTERS = [
-  { f: "all", label: "All" },
-  { f: "powerbi", label: "Power BI" },
-  { f: "python", label: "Python" },
-  { f: "sql", label: "SQL" },
-];
 
 function TagLine({ tags }: { tags: string[] }) {
   return (
@@ -40,17 +35,25 @@ const Gallery = forwardRef<HTMLElement, { p: GalleryProject; hidden: boolean }>(
   return (
     <article ref={ref} className={`project${p.flip ? " flip" : ""}`} data-gallery="" data-cat={p.cat} hidden={hidden}>
       <div className="project-media">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           ref={shotRef}
           className="main-shot"
           src={shot.src}
           alt={shot.alt}
           width={p.width}
           height={p.height}
-          loading="lazy"
+          sizes="(max-width: 900px) 100vw, 620px"
           onClick={() =>
-            openDetail({ title: p.title, tags: p.tags, text: p.text, link: p.link, img: shot.src, alt: shot.alt })
+            openDetail({
+              title: p.title,
+              tags: p.tags,
+              text: p.text,
+              link: p.link,
+              img: shot.src,
+              alt: shot.alt,
+              width: p.width,
+              height: p.height,
+            })
           }
         />
         <div className="thumbs" role="group" aria-label="Choose a screenshot">
@@ -101,7 +104,6 @@ const Card = forwardRef<HTMLElement, { p: CardProject; hidden: boolean }>(functi
 
 export default function Projects() {
   const [tagFilter, setTagFilter] = useState("");
-  const [catFilter, setCatFilter] = useState("all");
   const [hidden, setHidden] = useState<boolean[]>(() => ITEMS.map(() => false));
   const [count, setCount] = useState("");
   const [animTick, setAnimTick] = useState(0);
@@ -127,11 +129,6 @@ export default function Projects() {
     const shown = next.filter((h) => !h).length;
     setCount(f ? `Showing ${shown} of ${ITEMS.length}` : "");
     setAnimTick((t) => t + 1);
-  };
-
-  const applyCat = (f: string) => {
-    setCatFilter(f);
-    setHidden(ITEMS.map((it) => !(f === "all" || it.cat === f)));
   };
 
   const g = GALLERY_PROJECTS.length;
@@ -165,20 +162,6 @@ export default function Projects() {
           <span className="filters-count" id="proj-count" aria-live="polite">
             {count}
           </span>
-        </div>
-
-        <div className="filters" role="group" aria-label="Filter projects by tool">
-          {CAT_FILTERS.map(({ f, label }) => (
-            <button
-              key={f}
-              type="button"
-              className={`chipf${catFilter === f ? " is-on" : ""}`}
-              data-filter={f}
-              onClick={() => applyCat(f)}
-            >
-              {label}
-            </button>
-          ))}
         </div>
 
         {GALLERY_PROJECTS.map((p, i) => (
