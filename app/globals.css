@@ -740,3 +740,14 @@ html { scroll-padding-top: 100px; }
 @media (max-width: 560px) {
   .section:not(.alt) + .section:not(.alt) { padding-top: 16px; }
 }
+
+/* ===== Contact form: validation and send status ===== */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.cform input[aria-invalid="true"], .cform textarea[aria-invalid="true"] { box-shadow: inset 0 0 0 1.5px #e5484d; }
+.ferr { margin: 6px 2px 0; font-size: 13.5px; color: #ff6b6f; }
+:root[data-theme="light"] .ferr { color: #c62a2f; }
+.fnote.is-ok { color: #3dd68c; }
+:root[data-theme="light"] .fnote.is-ok { color: #18794e; }
+.fnote.is-err { color: #ff6b6f; }
+:root[data-theme="light"] .fnote.is-err { color: #c62a2f; }
+.cform .btn:disabled { opacity: .7; cursor: progress; transform: none; }
