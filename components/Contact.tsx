@@ -3,7 +3,7 @@
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { EMAIL, LINKS, RESUME } from "@/lib/data";
 import Socials from "./Socials";
-import { DiscordIcon, FileIcon, InstagramIcon, MailIcon, PinIcon, WhatsAppIcon } from "./icons";
+import { FileIcon, MailIcon, PinIcon, WhatsAppIcon } from "./icons";
 
 /** Copy button in the contact list. */
 function CopyButton({ text }: { text: string }) {
@@ -33,7 +33,6 @@ function LinkRow({
   label,
   sub,
   icon,
-  bubbleClass,
   external,
   download,
   copy,
@@ -42,7 +41,6 @@ function LinkRow({
   label: string;
   sub: string;
   icon: ReactNode;
-  bubbleClass?: string;
   external?: boolean;
   download?: boolean;
   copy?: string;
@@ -50,7 +48,7 @@ function LinkRow({
   const extra = { ...(external ? ext : {}), ...(download ? { download: true } : {}) };
   return (
     <li>
-      <a className={`bubble${bubbleClass ? ` ${bubbleClass}` : ""}`} href={href} aria-label={label === "Resume" ? "Download CV" : label} {...extra}>
+      <a className="bubble" href={href} aria-label={label === "Resume" ? "Download CV" : label} {...extra}>
         {icon}
       </a>
       <div>
@@ -142,25 +140,9 @@ export default function Contact() {
               </div>
             </li>
             <LinkRow href={RESUME} label="Resume" sub="Download my CV (PDF)" icon={<FileIcon />} download />
-            <LinkRow
-              href={LINKS.discord}
-              label="Discord"
-              sub="Message me on Discord"
-              icon={<DiscordIcon />}
-              bubbleClass="discord"
-              external
-            />
-            <LinkRow
-              href={LINKS.instagram}
-              label="Instagram"
-              sub="Follow me on Instagram"
-              icon={<InstagramIcon />}
-              bubbleClass="instagram"
-              external
-            />
           </ul>
         </div>
-        <Socials className="contact-socials" order={["linkedin", "github", "x", "discord", "instagram"]} />
+        <Socials className="contact-socials" />
       </div>
     </section>
   );

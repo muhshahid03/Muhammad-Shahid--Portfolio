@@ -10,7 +10,6 @@ import Services from "@/components/Services";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import { ToTopButtons } from "@/components/ToTop";
-import PointerEffects from "@/components/PointerEffects";
 
 export default function Home() {
   return (
@@ -37,7 +36,6 @@ export default function Home() {
 
       <Footer />
       <ToTopButtons />
-      <PointerEffects />
     </>
   );
 }

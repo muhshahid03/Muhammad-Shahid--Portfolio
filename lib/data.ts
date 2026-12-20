@@ -4,9 +4,6 @@ export const RESUME = "/Muhammad-Shahid-Zafar-Resume.pdf";
 export const LINKS = {
   github: "https://github.com/muhshahid03",
   linkedin: "https://www.linkedin.com/in/muhammad-shahid-z-2790ab391/",
-  x: "https://x.com/Shahid99lc",
-  discord: "https://discord.com/users/its_shady4_64765",
-  instagram: "https://www.instagram.com/its_shady4.0",
   whatsapp: "https://wa.me/923216878133",
   maps: "https://www.google.com/maps/search/?api=1&query=Islamabad%2C+Pakistan",
 } as const;
