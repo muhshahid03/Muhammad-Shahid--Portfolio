@@ -35,7 +35,7 @@ export default function Topbar() {
     root.setAttribute("data-theme", next);
     try {
       localStorage.setItem("theme", next);
-    } catch {}
+    } catch { }
   };
 
   return (
@@ -46,7 +46,7 @@ export default function Topbar() {
         </span>
         <span className="brand-text">
           <b>Muhammad Shahid</b>
-          <small>Data Analyst &bull; Power BI &bull; SQL</small>
+          <small>Data Analyst &bull; Excel &bull; SQL</small>
         </span>
       </a>
       <nav aria-label="Sections">
