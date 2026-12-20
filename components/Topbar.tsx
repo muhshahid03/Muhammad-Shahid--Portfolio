@@ -1,0 +1,68 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { NAV } from "@/lib/data";
+import { MoonIcon, SunIcon } from "./icons";
+
+export default function Topbar() {
+  const [current, setCurrent] = useState<string | null>(null);
+
+  // Highlight the current section in the top bar.
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) setCurrent(en.target.id);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    NAV.forEach(({ id }) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
+  }, []);
+
+  // Theme toggle: follows the system by default, remembers a manual choice when storage allows.
+  const toggleTheme = () => {
+    const root = document.documentElement;
+    let cur = root.getAttribute("data-theme");
+    if (!cur) cur = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    const next = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem("theme", next);
+    } catch {}
+  };
+
+  return (
+    <header className="topbar">
+      <a className="brand" href="#top" aria-label="Muhammad Shahid Zafar, top of page">
+        <span className="logo">MSZ</span>
+        <span className="brand-text">
+          <b>Muhammad Shahid</b>
+          <small>Data Analyst &bull; Power BI &bull; SQL</small>
+        </span>
+      </a>
+      <nav aria-label="Sections">
+        {NAV.map(({ id, label }) => (
+          <a key={id} href={`#${id}`} aria-current={current === null ? undefined : current === id ? "true" : "false"}>
+            {label}
+          </a>
+        ))}
+      </nav>
+      <button
+        className="theme-toggle"
+        id="theme-toggle"
+        type="button"
+        aria-label="Switch between light and dark theme"
+        onClick={toggleTheme}
+      >
+        <SunIcon />
+        <MoonIcon />
+      </button>
+    </header>
+  );
+}
