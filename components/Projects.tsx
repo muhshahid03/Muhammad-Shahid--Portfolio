@@ -31,7 +31,7 @@ const Gallery = forwardRef<HTMLElement, { p: GalleryProject; hidden: boolean }>(
 
   const pick = (i: number) => {
     setIdx(i);
-    shotRef.current?.animate?.([{ opacity: 0, transform: "scale(.985)" }, { opacity: 1, transform: "none" }], {
+    shotRef.current?.animate?.([{ opacity: 0 }, { opacity: 1 }], {
       duration: 350,
       easing: "ease-out",
     });
@@ -112,7 +112,7 @@ export default function Projects() {
     if (!animTick) return;
     itemRefs.current.forEach((el, i) => {
       if (el && !hidden[i])
-        el.animate?.([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], {
+        el.animate?.([{ opacity: 0, translate: "0 28px" }, { opacity: 1, translate: "0 0" }], {
           duration: 350,
           easing: "ease-out",
         });

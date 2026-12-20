@@ -1,7 +1,8 @@
 import { CheckIcon } from "./icons";
 
 const CHECKS = [
-  { cls: "c-green", text: "Power BI dashboards and reporting" },
+  { cls: "c-green", text: "Excel and Power BI for dashboards and reporting" },
+  { cls: "c-purple", text: "Power Query and DAX for data transformation, cleaning and calculation" },
   { cls: "c-blue", text: "SQL and Python data analysis" },
   { cls: "c-amber", text: "E-commerce data, pricing and listings" },
 ];

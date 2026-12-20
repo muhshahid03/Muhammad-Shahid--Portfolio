@@ -45,7 +45,7 @@ export default function Hero() {
               Contact me
             </a>
           </div>
-          <Socials className="hero-socials" order={["github", "linkedin", "x", "discord", "instagram", "email"]} />
+          <Socials className="hero-socials" />
         </div>
         <div className="orbit" aria-hidden="false">
           <div className="ring ring-a"></div>

@@ -2,11 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-/**
- * The original page has two back-to-top buttons stacked in the same corner:
- * a "Top" pill (shown with .is-shown) and a round "↑" button (shown with .show).
- * Both are kept so the page looks exactly the same.
- */
+/** Round back-to-top button, shown after scrolling down. */
 export function ToTopButtons() {
   const [shown, setShown] = useState(false);
 
@@ -17,16 +13,26 @@ export function ToTopButtons() {
     return () => removeEventListener("scroll", onScroll);
   }, []);
 
-  const toTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
-
   return (
-    <>
-      <button type="button" className={`to-top${shown ? " is-shown" : ""}`} id="to-top" aria-label="Back to top" onClick={toTop}>
-        Top
-      </button>
-      <button type="button" className={`to-top${shown ? " show" : ""}`} aria-label="Back to top" onClick={toTop}>
-        ↑
-      </button>
-    </>
+    <button
+      type="button"
+      className={`to-top${shown ? " show" : ""}`}
+      aria-label="Back to top"
+      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+    >
+      <svg
+        className="ic"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={2.4}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M12 19V5" />
+        <path d="m5 12 7-7 7 7" />
+      </svg>
+    </button>
   );
 }
