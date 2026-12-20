@@ -96,7 +96,7 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.12; margin: 0; text-wra
 .card p { margin: 0 0 12px; }
 .card .note { color: var(--muted); font-size: 15px; }
 .card .text-link { margin-top: auto; align-self: flex-start; }
-.archive { margin-top: 32px; padding: 22px 26px; border-left: 4px solid var(--amber); background: var(--surface); border-radius: 0 10px 10px 0; }
+.archive { margin-top: 32px; padding: 22px 26px; background: var(--surface); border-radius: 10px; }
 .archive h3 { font-size: 19px; margin-bottom: 6px; }
 .archive p { margin: 0; color: var(--muted); }
 
@@ -215,7 +215,6 @@ dialog#lightbox img { width: 100%; max-height: 86vh; object-fit: contain; border
 .hero .facts { border-color: rgba(255,255,255,.18); margin-top: 56px; }
 .hero .facts div + div { border-color: rgba(255,255,255,.18); }
 .hero .facts dd { color: #a9bbd8; }
-.hero .facts dt { box-shadow: inset 0 -10px 0 rgba(242,183,5,.5); }
 
 .ticker { overflow: hidden; background: var(--ink); color: var(--bg); border-block: 3px solid var(--amber); }
 .ticker-track { display: flex; width: max-content; animation: scroll-x 32s linear infinite; }
@@ -229,7 +228,7 @@ dialog#lightbox img { width: 100%; max-height: 86vh; object-fit: contain; border
 .main-shot { border-radius: 12px; }
 .card { border-radius: 20px; }
 .pair { border-top: 0; padding-top: 12px; }
-.skill { background: var(--bg); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 14px; padding: 22px; }
+.skill { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
 .skill:hover { border-top-color: var(--amber); transform: translateY(-4px); }
 .skill { transition: transform .25s ease, border-color .25s ease; }
 .contact-list { background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 6px 22px; }
@@ -282,7 +281,6 @@ body { transition: background-color .4s ease, color .4s ease; }
 .hero { background-image: none; background: #070d18; }
 .blob { opacity: .28; }
 .hl { background: none; padding: 0; }
-.hl > span { background: linear-gradient(90deg, #ff6b95, #6aa0ff); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
 .hero h1 { text-shadow: 0 2px 30px rgba(7, 13, 24, .55); }
 .num { font-family: var(--mono); font-weight: 500; font-size: .5em; color: var(--muted); margin-right: 16px; vertical-align: .55em; letter-spacing: .04em; }
 .section-head h2::after { left: 0; }
@@ -540,7 +538,8 @@ body { transition: background-color .4s ease, color .4s ease; }
 .contact-socials { margin-top: 28px; }
 @media (max-width: 900px) { .about2, .contact2 { grid-template-columns: 1fr; gap: 32px; } .tiles { order: -1; } }
 
-.photo img { transform: scale(1.3); transform-origin: 50% 34%; }
+/* Zoom anchored near the top of the photo so the full head and hair stay inside the circle, face centred. */
+.photo img { transform: scale(1.2); transform-origin: 50% 18%; object-position: 50% 50%; }
 .copy { font: inherit; font-size: 13px; padding: 5px 14px; border: 0; border-radius: 8px; background: color-mix(in srgb, var(--ink) 10%, transparent); color: var(--ink); cursor: pointer; transition: background .2s; }
 .copy:hover { background: var(--amber); color: #14202e; }
 .cform .btn.primary { background: var(--amber); color: #14202e; border-color: var(--amber); }
@@ -607,7 +606,13 @@ html { scroll-padding-top: 100px; }
 
 /* Cards */
 .card, .skill, .tile, .svc, .job-body { transition: transform var(--t) var(--ease), background var(--t) var(--ease); }
-.card:hover, .skill:hover, .tile:hover, .svc:hover, .job-body:hover { transform: translateY(-4px); background: color-mix(in srgb, var(--card, var(--surface)) 90%, var(--accent)); box-shadow: none; }
+/* One hover colour for every card, in every section (matches the Experience cards).
+   It's based on --surface, not --card, so cards in the alternate-background sections no longer fade into the section on hover. */
+.card:hover, .skill:hover, .tile:hover, .svc:hover, .job-body:hover { transform: translateY(-4px); background: color-mix(in srgb, var(--surface) 88%, var(--accent)); box-shadow: none; }
+
+/* Header logo: the portrait, cropped to the face */
+.logo { overflow: hidden; padding: 0; }
+.logo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.5); transform-origin: 50% 20%; }
 .svc { background: var(--card, var(--surface)); }
 
 /* Screenshots: open the detail view; same lift as cards, no tilt or zoom */
@@ -622,3 +627,116 @@ html { scroll-padding-top: 100px; }
 .btn:hover { border-color: var(--amber); }
 .btn.primary:hover { border-color: var(--amber); }
 .theme-toggle:hover { border-color: var(--amber); }
+
+/* ===== Reduced motion: never leave the entry curtain covering the page ===== */
+@media (prefers-reduced-motion: reduce) { .curtain { display: none; } }
+
+/* ===== Filter chips read as buttons in every section ===== */
+.fchip:not(.is-on) { background: color-mix(in srgb, var(--ink) 8%, transparent); box-shadow: none; }
+
+/* ===== Touch: no sticky hover lifts after a tap; comfortable tap targets ===== */
+@media (hover: none) {
+  .card:hover, .skill:hover, .tile:hover, .svc:hover, .job-body:hover, .main-shot:hover,
+  .btn:hover, .socials a:hover, a.bubble:hover, .copy:hover, .fchip:hover, .thumb:hover, .job-toggle:hover, .to-top.show:hover { transform: none; }
+}
+@media (pointer: coarse) {
+  .fchip, .thumb, .job-toggle, .copy { min-height: 40px; display: inline-flex; align-items: center; }
+}
+
+/* ===== Tablet and below: a later desktop rule had locked project cards at 32px padding ===== */
+@media (max-width: 900px) {
+  .project { padding: 20px; }
+  .hero-grid { gap: 32px; }
+}
+
+/* ===== Phone: compact rhythm, photo first, progressive disclosure ===== */
+@media (max-width: 560px) {
+  html { scroll-padding-top: 84px; }
+
+  /* Header: photo logo only, so the section links get the room; fade hints that they scroll */
+  .topbar { width: calc(100% - 16px); top: 8px; padding: 6px 6px 6px 8px; gap: 8px; border-radius: 18px; }
+  .brand-text { display: none; }
+  .logo { width: 36px; height: 36px; }
+  .topbar nav { -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); padding-right: 24px; }
+  .topbar nav a { padding: 8px 11px; font-size: 13.5px; }
+  .theme-toggle { width: 36px; height: 36px; flex: none; }
+
+  /* Hero: portrait leads at a phone-sized scale, copy follows, no dead space before the ticker */
+  .hero { padding: 96px 0 36px; }
+  .hero-grid { gap: 22px; }
+  .orbit { --size: min(250px, 66vw); order: -1; }
+  .sat, .rev { width: 34px; height: 34px; }
+  .sat { margin: -17px 0 0 -17px; }
+  .rev .ic { width: 16px; height: 16px; }
+  .hello { font-size: 18px; }
+  .hero h1 { font-size: clamp(34px, 10vw, 42px); margin-bottom: 10px; }
+  .typed { font-size: 20px; margin: 0 0 12px; }
+  .lead { font-size: 16.5px; margin-bottom: 20px; }
+  .hero .cta-row .btn { flex: 1 1 auto; text-align: center; padding: 11px 14px; }
+  .socials { margin-top: 18px; }
+  .ticker span { padding: 11px 18px; font-size: 12.5px; }
+  .ticker span::after { margin-left: 36px; }
+
+  /* Sections: one tighter rhythm */
+  .section { padding: 44px 0; }
+  .section-head { margin-bottom: 22px; }
+  .section-head h2 { font-size: 28px; padding-bottom: 12px; margin-bottom: 10px; }
+  .filters { margin: -4px 0 18px; gap: 6px; }
+  .filters-label { width: 100%; margin: 0 0 2px; }
+
+  /* About */
+  .about2 { gap: 26px; }
+  .tiles { gap: 10px; }
+  .tile { padding: 18px 12px; border-radius: 14px; }
+  .tile strong { font-size: 30px; }
+  .tile span { font-size: 13.5px; }
+  .about-title { font-size: 26px; margin-bottom: 12px; }
+  .checks { margin-top: 16px; gap: 10px; }
+  .checks li { align-items: flex-start; font-size: 15px; }
+  .chk { flex: none; margin-top: 1px; }
+
+  /* Experience: slimmer rail, denser cards */
+  .timeline { margin-bottom: 28px; }
+  .timeline::before { left: 6px; }
+  .job { padding-left: 26px; padding-bottom: 22px; gap: 6px; }
+  .job::before { left: -1px; width: 14px; height: 14px; }
+  .job-body { padding: 18px; border-radius: 16px; }
+  .job-body h3 { font-size: 21px; }
+  .where { font-size: 14.5px; margin-bottom: 4px; }
+  .job-inner > p:first-child { margin-top: 10px; }
+  .job-body ul { padding-left: 18px; font-size: 15px; }
+  .edu-row > div { padding: 18px; }
+
+  /* Projects and cards */
+  .project { padding: 14px; gap: 16px; margin-bottom: 16px; border-radius: 16px; }
+  .project-body h3 { font-size: 22px; margin-bottom: 8px; }
+  .project-body p, .project-body ul { font-size: 15.5px; }
+  .thumbs { margin-top: 10px; gap: 6px; }
+  .pair { gap: 16px; padding-top: 0; }
+  .card { padding: 18px; border-radius: 16px; }
+  .card h3 { font-size: 21px; }
+  .archive { margin-top: 16px; padding: 18px; }
+
+  /* Skills and services */
+  .skill-grid, .svc-grid { gap: 12px; }
+  .skill, .svc { padding: 18px; border-radius: 14px; }
+  .exploring { margin-top: 20px; padding-top: 0; font-size: 15px; }
+  .cta-band { margin-top: 16px; padding: 26px 18px; border-radius: 16px; }
+  .cta-band .cta-row .btn { flex: 1 1 auto; text-align: center; }
+
+  /* Contact */
+  .contact2 { gap: 18px; }
+  .cform { padding: 18px; border-radius: 16px; }
+  .cform h3 { font-size: 23px; }
+  .cform .btn { justify-self: stretch; text-align: center; }
+  .cinfo li { grid-template-columns: 44px 1fr auto; gap: 12px; padding: 10px 8px; }
+  .bubble { width: 44px; height: 44px; }
+  .contact-socials { margin-top: 16px; }
+  .footer { padding: 20px 0 calc(20px + env(safe-area-inset-bottom)); }
+  .to-top { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); }
+}
+
+/* Phone: consecutive same-background sections don't stack two paddings into a dead gap */
+@media (max-width: 560px) {
+  .section:not(.alt) + .section:not(.alt) { padding-top: 16px; }
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { matchesTags } from "@/lib/data";
 
 interface Job {
@@ -80,8 +80,13 @@ const JOBS: Job[] = [
 
 const FILTERS = ["", "Power BI", "Python", "SQL", "Excel", "Google Sheets", "Web scraping"];
 
-function JobCard({ job, filter }: { job: Job; filter: string }) {
+function JobCard({ job, filter, index }: { job: Job; filter: string; index: number }) {
   const [closed, setClosed] = useState(false);
+
+  // On phones, show the latest role in full and collapse the rest (one tap to expand).
+  useEffect(() => {
+    if (index > 0 && matchMedia("(max-width: 560px)").matches) setClosed(true);
+  }, [index]);
   const q = filter.toLowerCase();
 
   return (
@@ -145,7 +150,7 @@ export default function Experience() {
         </div>
         <ol className="timeline">
           {JOBS.map((job, i) => (
-            <JobCard key={i} job={job} filter={filter} />
+            <JobCard key={i} job={job} filter={filter} index={i} />
           ))}
         </ol>
         <div className="edu-row">

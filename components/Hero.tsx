@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { CSSProperties } from "react";
 import { RESUME } from "@/lib/data";
 import Facets from "./Facets";
@@ -51,8 +52,14 @@ export default function Hero() {
           <div className="ring ring-a"></div>
           <div className="ring ring-b"></div>
           <div className="photo">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/img/portrait.jpg" alt="Portrait of Muhammad Shahid Zafar" width={900} height={900} />
+            <Image
+              src="/img/shahid.jpeg"
+              alt="Portrait of Muhammad Shahid Zafar"
+              width={1024}
+              height={1024}
+              sizes="(max-width: 560px) 82vw, 400px"
+              preload
+            />
           </div>
           <div className="spin">
             {SATELLITES.map((s) => (

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from "react";
 
 export interface DetailData {
@@ -9,6 +10,8 @@ export interface DetailData {
   link: string;
   img: string;
   alt: string;
+  width: number;
+  height: number;
 }
 
 type OpenDetail = (d: DetailData) => void;
@@ -45,8 +48,16 @@ export function DetailProvider({ children }: { children: ReactNode }) {
             {data?.tags.map((t) => <span key={t}>{t}</span>)}
           </p>
           <h2 id="d-title">{data?.title}</h2>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img id="d-img" src={data?.img || undefined} alt={data?.alt ?? ""} />
+          {data && (
+            <Image
+              id="d-img"
+              src={data.img}
+              alt={data.alt}
+              width={data.width}
+              height={data.height}
+              sizes="(max-width: 1072px) calc(100vw - 32px), 1040px"
+            />
+          )}
           <p className="d-text" id="d-text">
             {data?.text}
           </p>
