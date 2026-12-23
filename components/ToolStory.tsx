@@ -1,35 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useInView } from "./useInView";
 
 /* ---------- helpers ---------- */
-
-function useInView<T extends Element>(threshold = 0.3) {
-  const ref = useRef<T>(null);
-  const [seen, setSeen] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (!("IntersectionObserver" in window)) {
-      setSeen(true);
-      return;
-    }
-    // Starts when enough of the panel is visible and resets once it has fully left the screen,
-    // so the animation replays every time the visitor scrolls back to it.
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.intersectionRatio >= threshold) setSeen(true);
-          else if (!e.isIntersecting) setSeen(false);
-        });
-      },
-      { threshold: [0, threshold] },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [threshold]);
-  return [ref, seen] as const;
-}
 
 const reduced = () => typeof window !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
