@@ -7,6 +7,7 @@ import { MoonIcon, SunIcon } from "./icons";
 
 export default function Topbar() {
   const [current, setCurrent] = useState<string | null>(null);
+  const [open, setOpen] = useState(false); // mobile dropdown menu
 
   // Highlight the current section in the top bar.
   useEffect(() => {
@@ -26,6 +27,21 @@ export default function Topbar() {
     return () => io.disconnect();
   }, []);
 
+  // Close the mobile menu on Escape or when tapping outside the header.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onClick = (e: MouseEvent) => {
+      if (!(e.target as HTMLElement).closest(".topbar")) setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("click", onClick);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("click", onClick);
+    };
+  }, [open]);
+
   // Theme toggle: follows the system by default, remembers a manual choice when storage allows.
   const toggleTheme = () => {
     const root = document.documentElement;
@@ -39,7 +55,7 @@ export default function Topbar() {
   };
 
   return (
-    <header className="topbar">
+    <header className={`topbar${open ? " open" : ""}`}>
       <a className="brand" href="#top" aria-label="Muhammad Shahid Zafar, top of page">
         <span className="logo">
           <Image src="/img/shahid.jpeg" alt="" width={40} height={40} sizes="60px" preload />
@@ -49,9 +65,9 @@ export default function Topbar() {
           <small>Data Analyst &bull; Excel &bull; SQL</small>
         </span>
       </a>
-      <nav aria-label="Sections">
+      <nav id="site-nav" aria-label="Sections">
         {NAV.map(({ id, label }) => (
-          <a key={id} href={`#${id}`} aria-current={current === null ? undefined : current === id ? "true" : "false"}>
+          <a key={id} href={`#${id}`} onClick={() => setOpen(false)} aria-current={current === null ? undefined : current === id ? "true" : "false"}>
             {label}
           </a>
         ))}
@@ -65,6 +81,16 @@ export default function Topbar() {
       >
         <SunIcon />
         <MoonIcon />
+      </button>
+      <button
+        className="menu-toggle"
+        type="button"
+        aria-label={open ? "Close menu" : "Open menu"}
+        aria-expanded={open}
+        aria-controls="site-nav"
+        onClick={() => setOpen((v) => !v)}
+      >
+        <span className="bars" aria-hidden="true" />
       </button>
     </header>
   );
