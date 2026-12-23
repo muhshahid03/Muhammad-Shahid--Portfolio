@@ -839,3 +839,13 @@ html { scroll-padding-top: 100px; }
 .py-result .sql-row { grid-template-columns: 1.2fr 1fr 1fr 1fr; }
 .py-result .sql-row:not(.sql-head) span:not(:first-child) { color: #7ee2b8; }
 .py-result .sql-row:not(.sql-head) span:last-child { color: #f5c542; }
+
+/* ===== Mobile header: show name and role beside the photo ===== */
+@media (max-width: 760px) {
+  .topbar .brand { min-width: 0; flex: 1 1 auto; }
+  .topbar .brand-text { display: flex; min-width: 0; }
+  .topbar .brand-text b { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .topbar .brand-text small { display: block; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .theme-toggle { margin-left: 0; }
+}
+@media (max-width: 350px) { .topbar .brand-text small { display: none; } }
