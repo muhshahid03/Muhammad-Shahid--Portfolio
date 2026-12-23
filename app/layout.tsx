@@ -1,19 +1,36 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
+import { LINKS } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Muhammad Shahid Zafar",
-  description: "Muhammad Shahid Zafar, data analyst. Power BI dashboards, SQL and Python projects.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_TITLE, template: `%s | ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  keywords: [
+    "Muhammad Shahid Zafar",
+    "data analyst Islamabad",
+    "data analyst Pakistan",
+    "Power BI developer",
+    "SQL and Python analyst",
+    "e-commerce data analyst",
+    "data analyst portfolio",
+  ],
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   openGraph: {
-    title: "Muhammad Shahid Zafar, Data Analyst",
-    description: "Power BI dashboards, SQL and Python analysis projects.",
     type: "website",
+    url: "/",
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    locale: "en_US",
   },
-  other: {
-    "claude:search":
-      "Personal portfolio website of a data analyst. It shows Power BI dashboards, SQL and Python analysis projects, skills and contact links. Clean two-theme layout with project screenshots. Also called a developer or analyst portfolio, resume site or personal landing page.",
-  },
+  twitter: { card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION },
 };
 
 export const viewport: Viewport = {
@@ -26,11 +43,40 @@ export const viewport: Viewport = {
 /* Applies a saved theme before first paint, so there is no flash of the wrong theme. */
 const THEME_SCRIPT = `try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")document.documentElement.setAttribute("data-theme",s)}catch(e){}`;
 
+const JSON_LD = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: SITE_NAME,
+      description: SITE_DESCRIPTION,
+      inLanguage: "en",
+    },
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: SITE_NAME,
+      alternateName: "Muhammad Shahid",
+      jobTitle: "Data Analyst",
+      description: SITE_DESCRIPTION,
+      url: SITE_URL,
+      image: `${SITE_URL}/img/shahid.jpeg`,
+      address: { "@type": "PostalAddress", addressLocality: "Islamabad", addressCountry: "PK" },
+      alumniOf: { "@type": "CollegeOrUniversity", name: "Muhammad Nawaz Sharif University of Agriculture" },
+      knowsAbout: ["Power BI", "DAX", "Power Query", "SQL", "PostgreSQL", "Python", "Pandas", "Microsoft Excel", "Data cleaning", "Web scraping", "E-commerce analytics"],
+      sameAs: [LINKS.github, LINKS.linkedin],
+    },
+  ],
+}).replace(/</g, "\\u003c");
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON_LD }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
