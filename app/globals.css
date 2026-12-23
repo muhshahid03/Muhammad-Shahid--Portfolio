@@ -836,3 +836,6 @@ html { scroll-padding-top: 100px; }
   .pbi-bar, .pbi-line, .pbi-seg, .sql-row, .story-caret { transition: none; animation: none; }
   .pbi-bar { transform: none; } .pbi-line { stroke-dashoffset: 0; } .pbi-seg { opacity: 1; }
 }
+.py-result .sql-row { grid-template-columns: 1.2fr 1fr 1fr 1fr; }
+.py-result .sql-row:not(.sql-head) span:not(:first-child) { color: #7ee2b8; }
+.py-result .sql-row:not(.sql-head) span:last-child { color: #f5c542; }

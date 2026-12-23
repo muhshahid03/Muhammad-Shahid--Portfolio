@@ -14,14 +14,16 @@ function useInView<T extends Element>(threshold = 0.3) {
       setSeen(true);
       return;
     }
+    // Starts when enough of the panel is visible and resets once it has fully left the screen,
+    // so the animation replays every time the visitor scrolls back to it.
     const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          setSeen(true);
-          io.disconnect();
-        }
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.intersectionRatio >= threshold) setSeen(true);
+          else if (!e.isIntersecting) setSeen(false);
+        });
       },
-      { threshold },
+      { threshold: [0, threshold] },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -35,7 +37,10 @@ const reduced = () => typeof window !== "undefined" && matchMedia("(prefers-redu
 function useTyped(total: number, start: boolean, perTick = 2, tickMs = 22) {
   const [n, setN] = useState(0);
   useEffect(() => {
-    if (!start) return;
+    if (!start) {
+      setN(0);
+      return;
+    }
     if (reduced()) {
       setN(total);
       return;
@@ -57,7 +62,10 @@ function useTyped(total: number, start: boolean, perTick = 2, tickMs = 22) {
 function CountUp({ to, start, prefix = "", suffix = "", decimals = 0 }: { to: number; start: boolean; prefix?: string; suffix?: string; decimals?: number }) {
   const [v, setV] = useState(0);
   useEffect(() => {
-    if (!start) return;
+    if (!start) {
+      setV(0);
+      return;
+    }
     if (reduced()) {
       setV(to);
       return;
@@ -84,18 +92,21 @@ function CountUp({ to, start, prefix = "", suffix = "", decimals = 0 }: { to: nu
 
 /* ---------- tiny syntax highlighter ---------- */
 
-type Lang = "m" | "sql" | "dax" | "excel";
+type Lang = "m" | "sql" | "dax" | "excel" | "py";
 const KW: Record<Lang, string> = {
   m: "let|in|each|type|if|then|else|and|or|not|null|true|false",
   sql: "SELECT|FROM|WHERE|GROUP BY|ORDER BY|AS|AND|OR|DESC|ASC|DATE|JOIN|ON|LIMIT",
   dax: "VAR|RETURN",
   excel: "(?!)",
+  py: "import|from|as|def|return|for|in|if|else|None|True|False",
 };
+const CM: Record<Lang, string> = { m: "//.*", sql: "--.*", dax: "//.*|--.*", excel: "(?!)", py: "#.*" };
 const FN: Record<Lang, string> = {
   m: "\\b[A-Z][A-Za-z]+\\.[A-Z]\\w+",
   sql: "\\b[A-Za-z_]+(?=\\()",
   dax: "\\b[A-Z][A-Za-z.]+(?=\\()",
   excel: "\\b[A-Z][A-Z.]+(?=\\()",
+  py: "\\b[A-Za-z_]+(?=\\()",
 };
 
 interface Tok {
@@ -104,7 +115,7 @@ interface Tok {
 }
 function tokenize(code: string, lang: Lang): Tok[] {
   const re = new RegExp(
-    `(//.*|--.*)|("(?:[^"]|"")*"|'[^']*')|\\b(${KW[lang]})\\b|(${FN[lang]})|(\\b\\d+(?:\\.\\d+)?\\b)`,
+    `(${CM[lang]})|("(?:[^"]|"")*"|'[^']*')|\\b(${KW[lang]})\\b|(${FN[lang]})|(\\b\\d+(?:\\.\\d+)?\\b)`,
     lang === "sql" ? "gi" : "g",
   );
   const out: Tok[] = [];
@@ -287,7 +298,56 @@ function SqlStory() {
   );
 }
 
-/* ---------- chapter 4: Power BI ---------- */
+/* ---------- chapter 4: Python ---------- */
+
+const PY_CODE = `import pandas as pd
+
+df = pd.read_csv("orders.csv", parse_dates=["order_date"])
+df["category"] = df["category"].str.strip().str.title()
+df = df.dropna(subset=["sku", "unit_price"]).drop_duplicates("order_id")
+df["revenue"] = df["quantity"] * df["unit_price"]
+
+month = df["order_date"].dt.to_period("M")
+monthly = df.groupby([month, "category"])["revenue"].sum()
+monthly = monthly.unstack().div(1000).round(0)
+print(monthly.tail(3))`;
+
+const PY_ROWS = [
+  ["2025-10", "86", "64", "55"],
+  ["2025-11", "101", "75", "65"],
+  ["2025-12", "146", "108", "94"],
+];
+
+function PythonStory() {
+  const [ref, seen] = useInView<HTMLDivElement>();
+  const n = useTyped(PY_CODE.length, seen, 3, 22);
+  const done = n >= PY_CODE.length;
+  return (
+    <div ref={ref}>
+      <Win title="Python · pandas (Jupyter)">
+        <Code code={PY_CODE} lang="py" n={n} typing={seen} />
+        <div className={`sql-result py-result${done ? " show" : ""}`} role="table" aria-label="Sample pandas output, revenue in thousands of dollars">
+          <div className="sql-row sql-head" role="row">
+            <span>month</span>
+            <span>Brakes</span>
+            <span>Filters</span>
+            <span>Lighting</span>
+          </div>
+          {PY_ROWS.map((r, i) => (
+            <div className="sql-row" role="row" key={i} style={{ transitionDelay: `${i * 140}ms` }}>
+              {r.map((c, j) => (
+                <span key={j}>{c}</span>
+              ))}
+            </div>
+          ))}
+        </div>
+        <p className="story-note">Revenue in $K by category. The same answer as the SQL query, ready for charts or a model.</p>
+      </Win>
+    </div>
+  );
+}
+
+/* ---------- chapter 5: Power BI ---------- */
 
 const DAX_CODE = `Revenue MoM % =
 VAR Cur = [Total Revenue]
@@ -419,6 +479,12 @@ const CHAPTERS = [
   },
   {
     no: "04",
+    title: "Python: go deeper",
+    text: "When the question outgrows a query, I switch to Python. Pandas cleans, reshapes and summarises the same data in a few lines, and scraping libraries collect it in the first place.",
+    node: <PythonStory />,
+  },
+  {
+    no: "05",
     title: "Power BI: show the answer",
     text: "A data model, a few DAX measures and clear visuals turn those numbers into a dashboard a manager can read in ten seconds.",
     node: <PowerBiStory />,
@@ -431,7 +497,7 @@ export default function ToolStory() {
       <div className="story-head">
         <h3>From messy data to a decision</h3>
         <p>
-          A typical workflow in four steps, with the real code I write. The numbers here are illustrative sample data, not
+          A typical workflow in five steps, with the real code I write. The numbers here are illustrative sample data, not
           client data.
         </p>
       </div>
