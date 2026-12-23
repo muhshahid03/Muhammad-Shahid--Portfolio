@@ -10,6 +10,7 @@ import Services from "@/components/Services";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import { ToTopButtons } from "@/components/ToTop";
+import Immersive from "@/components/Immersive";
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
         <span>MSZ</span>
       </div>
       <div className="progress" aria-hidden="true"></div>
+      <Immersive />
 
       <DetailProvider>
         <Topbar />
