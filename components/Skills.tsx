@@ -1,3 +1,5 @@
+import ToolStory from "./ToolStory";
+
 const SKILLS = [
   { title: "Business intelligence", text: "Power BI, DAX, Power Query, data modeling, dashboard design, KPI tracking" },
   { title: "Python", text: "NumPy, Pandas, Matplotlib, Seaborn, web scraping libraries, Jupyter and Google Colab" },
@@ -16,8 +18,9 @@ export default function Skills() {
           <h2>
             <span className="num">04</span>Skills
           </h2>
-          <p>The tools I use in the projects above.</p>
+          <p>The tools I use in the projects above, and how they fit together.</p>
         </div>
+        <ToolStory />
         <div className="skill-grid">
           {SKILLS.map((s) => (
             <div key={s.title} className="skill">
