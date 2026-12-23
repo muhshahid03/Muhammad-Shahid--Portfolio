@@ -951,3 +951,11 @@ html.seen .curtain { display: none; }
   .rail a.on { background: var(--amber); transform: scale(1.55); }
   .rail a span { display: none; }
 }
+
+/* ===== Section dots: yellow everywhere ===== */
+html.immersive .rail a { background: color-mix(in srgb, var(--amber) 72%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--amber) 35%, transparent); }
+html.immersive .rail a.on { background: var(--amber); box-shadow: 0 0 10px 2px color-mix(in srgb, var(--amber) 65%, transparent); transform: scale(1.5); }
+@media (max-width: 1099px) {
+  html.immersive .rail { right: 3px; padding: 8px 6px; background: color-mix(in srgb, var(--bg) 72%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--amber) 22%, transparent); }
+  html.immersive .rail a { width: 10px; height: 10px; margin: 7px 0; }
+}
