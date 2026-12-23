@@ -942,3 +942,12 @@ html.immersive-still .fx-glow, html.immersive-still .fx-orb { display: none; }
 @media (max-width: 860px) { html.immersive .fx-orb { display: none; } }
 .curtain { animation-duration: 1s !important; }
 html.seen .curtain { display: none; }
+
+/* ===== Section dots on phones and tablets ===== */
+@media (max-width: 1099px) {
+  html.immersive .rail { display: flex; position: fixed; right: 4px; top: 50%; translate: 0 -50%; z-index: 9; flex-direction: column; padding: 6px 5px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 60%, transparent); }
+  .rail a { position: relative; display: block; width: 8px; height: 8px; margin: 7px 0; border-radius: 50%; background: color-mix(in srgb, var(--ink) 38%, transparent); transition: transform .25s ease, background .25s ease; -webkit-tap-highlight-color: transparent; }
+  .rail a::after { content: ""; position: absolute; inset: -9px -10px; }
+  .rail a.on { background: var(--amber); transform: scale(1.55); }
+  .rail a span { display: none; }
+}
