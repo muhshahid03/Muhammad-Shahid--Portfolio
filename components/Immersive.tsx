@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import { NAV } from "@/lib/data";
 
 const RAIL = [{ id: "top", label: "Home" }, ...NAV] as const;
@@ -16,6 +16,82 @@ export default function Immersive() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const glow = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState("top");
+  const rail = useRef<HTMLElement>(null);
+  const [pv, setPv] = useState<number | null>(null); // section being previewed while dragging
+  const [scrub, setScrub] = useState(false);
+  const [show, setShow] = useState(false); // section name bubble
+  const [awake, setAwake] = useState(true); // dock is fully visible while in use, dims when idle
+  const bubbleTimer = useRef(0);
+  const awakeTimer = useRef(0);
+
+  const flash = (ms = 1400) => {
+    setShow(true);
+    clearTimeout(bubbleTimer.current);
+    bubbleTimer.current = window.setTimeout(() => setShow(false), ms);
+  };
+  const wake = () => {
+    setAwake(true);
+    clearTimeout(awakeTimer.current);
+    awakeTimer.current = window.setTimeout(() => setAwake(false), 2600);
+  };
+  const nearest = (e: RPointerEvent) => {
+    const links = Array.from(rail.current?.querySelectorAll("a") ?? []);
+    let best = 0;
+    let bd = Infinity;
+    links.forEach((a, i) => {
+      const r = a.getBoundingClientRect();
+      const d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
+      if (d < bd) {
+        bd = d;
+        best = i;
+      }
+    });
+    return best;
+  };
+  const preview = (e: RPointerEvent) => {
+    const i = nearest(e);
+    if (i !== pv) {
+      setPv(i);
+      navigator.vibrate?.(6);
+    }
+  };
+  const onDown = (e: RPointerEvent<HTMLElement>) => {
+    if (e.pointerType === "mouse") return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setScrub(true);
+    wake();
+    preview(e);
+  };
+  const onMoveRail = (e: RPointerEvent<HTMLElement>) => {
+    if (scrub) preview(e);
+  };
+  const onUp = () => {
+    if (!scrub) return;
+    if (pv !== null) document.getElementById(RAIL[pv].id)?.scrollIntoView({ behavior: "smooth" });
+    setScrub(false);
+    setPv(null);
+    flash(1800);
+    wake();
+  };
+
+  // Show the section name briefly whenever the current section changes, and wake the dock on scroll.
+  useEffect(() => {
+    flash();
+    wake();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active]);
+  useEffect(() => {
+    const onScroll = () => wake();
+    addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      removeEventListener("scroll", onScroll);
+      clearTimeout(bubbleTimer.current);
+      clearTimeout(awakeTimer.current);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const activeIdx = Math.max(0, RAIL.findIndex((r) => r.id === active));
+  const shownIdx = pv ?? activeIdx;
 
   useEffect(() => {
     const root = document.documentElement;
@@ -289,9 +365,26 @@ export default function Immersive() {
       <div className="fx-orb o1" aria-hidden="true" />
       <div className="fx-orb o2" aria-hidden="true" />
       <div ref={glow} className="fx-glow" aria-hidden="true" />
-      <nav className="rail" aria-label="Page sections">
-        {RAIL.map((r) => (
-          <a key={r.id} href={`#${r.id}`} className={active === r.id ? "on" : ""} aria-label={r.label} aria-current={active === r.id ? "true" : undefined}>
+      <nav
+        ref={rail}
+        className={`rail${awake ? " awake" : ""}${scrub ? " scrub" : ""}`}
+        aria-label="Page sections"
+        onPointerDown={onDown}
+        onPointerMove={onMoveRail}
+        onPointerUp={onUp}
+        onPointerCancel={onUp}
+      >
+        <span className={`rail-label${show || scrub ? " show" : ""}`} aria-hidden="true">
+          {RAIL[shownIdx].label}
+        </span>
+        {RAIL.map((r, i) => (
+          <a
+            key={r.id}
+            href={`#${r.id}`}
+            className={`${active === r.id ? "on" : ""}${pv === i ? " pv" : ""}`}
+            aria-label={r.label}
+            aria-current={active === r.id ? "true" : undefined}
+          >
             <span>{r.label}</span>
           </a>
         ))}

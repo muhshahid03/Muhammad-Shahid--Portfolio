@@ -959,3 +959,17 @@ html.immersive .rail a.on { background: var(--amber); box-shadow: 0 0 10px 2px c
   html.immersive .rail { right: 3px; padding: 8px 6px; background: color-mix(in srgb, var(--bg) 72%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--amber) 22%, transparent); }
   html.immersive .rail a { width: 10px; height: 10px; margin: 7px 0; }
 }
+
+/* ===== Section dock: bottom of the screen on phones and tablets ===== */
+.rail-label { display: none; }
+@media (max-width: 1099px) {
+  html.immersive .rail { left: 50%; right: auto; top: auto; bottom: calc(14px + env(safe-area-inset-bottom)); translate: -50% 0; flex-direction: row; align-items: center; padding: 11px 16px; gap: 0; touch-action: none; user-select: none; -webkit-user-select: none; transition: opacity .35s ease; background: color-mix(in srgb, var(--bg) 84%, transparent); box-shadow: 0 6px 22px -6px rgba(0,0,0,.7), 0 0 0 1px color-mix(in srgb, var(--amber) 28%, transparent); }
+  html.immersive .rail:not(.awake):not(.scrub) { opacity: .5; }
+  html.immersive .rail a { margin: 0 7px; width: 10px; height: 10px; }
+  html.immersive .rail a::after { inset: -14px -9px; }
+  html.immersive .rail a.on { transform: scale(1.5); }
+  html.immersive .rail a.pv { transform: scale(2); background: #fff3c4; box-shadow: 0 0 14px 3px color-mix(in srgb, var(--amber) 80%, transparent); }
+  .rail-label { display: block; position: absolute; left: 50%; bottom: calc(100% + 12px); translate: -50% 8px; opacity: 0; pointer-events: none; white-space: nowrap; background: var(--amber); color: #14202e; font-weight: 700; font-size: 13px; padding: 6px 14px; border-radius: 999px; box-shadow: 0 6px 18px -6px rgba(0,0,0,.6); transition: opacity .2s ease, translate .2s ease; }
+  .rail-label.show { opacity: 1; translate: -50% 0; }
+  html.immersive .footer { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+}
