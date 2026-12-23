@@ -853,9 +853,9 @@ html { scroll-padding-top: 100px; }
 /* ===== Immersive layer ===== */
 .fx-canvas, .fx-orb, .fx-glow, .rail { display: none; }
 html.immersive .fx-canvas { display: block; position: fixed; inset: 0; z-index: 0; pointer-events: none; }
-html.immersive .fx-orb { display: block; position: fixed; border-radius: 50%; filter: blur(90px); pointer-events: none; z-index: 0; }
-.fx-orb.o1 { width: min(46vw, 620px); height: min(46vw, 620px); background: #2f63f0; opacity: .26; left: -12vw; top: 18vh; translate: calc(var(--mx, 0) * -30px) calc(var(--sy, 0) * -0.12px); }
-.fx-orb.o2 { width: min(38vw, 520px); height: min(38vw, 520px); background: #f2b705; opacity: .1; right: -10vw; top: 55vh; translate: calc(var(--mx, 0) * 24px) calc(var(--sy, 0) * -0.22px); }
+html.immersive .fx-orb { display: block; position: fixed; border-radius: 50%; pointer-events: none; z-index: 0; }
+.fx-orb.o1 { width: min(46vw, 620px); height: min(46vw, 620px); background: radial-gradient(circle, #2f63f0 0%, transparent 68%); opacity: .3; left: -12vw; top: 18vh; translate: calc(var(--mx, 0) * -30px) calc(var(--sy, 0) * -0.12px); }
+.fx-orb.o2 { width: min(38vw, 520px); height: min(38vw, 520px); background: radial-gradient(circle, #f2b705 0%, transparent 68%); opacity: .12; right: -10vw; top: 55vh; translate: calc(var(--mx, 0) * 24px) calc(var(--sy, 0) * -0.22px); }
 html.immersive .fx-glow { display: block; position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 5; pointer-events: none; }
 .fx-glow::before { content: ""; position: absolute; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 20%, transparent), transparent 65%); opacity: 0; transition: opacity .4s ease; }
 .fx-glow.on::before { opacity: 1; }
@@ -863,14 +863,14 @@ html.immersive main, html.immersive .footer { position: relative; z-index: 1; }
 
 /* sections let the network show through */
 html.immersive .section { background: transparent; }
-html.immersive .section.alt { background: color-mix(in srgb, var(--surface) 58%, transparent); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+html.immersive .section.alt { background: color-mix(in srgb, var(--surface) 58%, transparent); }
 
 /* full-screen scenes */
 @media (min-width: 861px) {
   html.immersive main > .section { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
 }
-.scene > .wrap { transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1), filter .9s ease; }
-.scene:not(.in-view) > .wrap { opacity: 0; transform: translateY(56px) scale(.97); filter: blur(6px); }
+.scene > .wrap { transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+.scene:not(.in-view) > .wrap { opacity: 0; transform: translateY(56px) scale(.97); }
 @media (min-width: 900px) and (pointer: fine) {
   html.immersive:not(.immersive-still) { scroll-snap-type: y proximity; }
   html.immersive main > section { scroll-snap-align: start; }
@@ -937,3 +937,8 @@ html.immersive-still .fx-glow, html.immersive-still .fx-orb { display: none; }
   .sub-head { margin-top: 44px; }
 }
 @media (prefers-reduced-motion: reduce) { .flow-step, .flow-dot, .flow-line::after { transition: none; } .flow-step { opacity: 1; transform: none; } }
+
+/* ===== Performance ===== */
+@media (max-width: 860px) { html.immersive .fx-orb { display: none; } }
+.curtain { animation-duration: 1s !important; }
+html.seen .curtain { display: none; }

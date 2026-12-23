@@ -25,27 +25,50 @@ export default function Immersive() {
     if (still) root.classList.add("immersive-still");
     const cleanups: Array<() => void> = [() => root.classList.remove("immersive", "immersive-still")];
 
-    /* ---- scroll depth + mouse parallax variables ---- */
-    let sy = 0;
+    /* ---- scroll depth + mouse parallax variables ----
+       Updated only while something is actually moving, and written only to the few elements that use them,
+       so the browser does not re-style the whole page on every frame. */
+    const hero = document.querySelector<HTMLElement>(".hero");
+    const orbs = Array.from(document.querySelectorAll<HTMLElement>(".fx-orb"));
+    let sy = scrollY;
     let tx = 0;
     let ty = 0;
     let mx = 0;
     let my = 0;
     let raf = 0;
-    const loop = () => {
-      mx += (tx - mx) * 0.07;
-      my += (ty - my) * 0.07;
-      root.style.setProperty("--sy", String(Math.round(sy)));
-      root.style.setProperty("--mx", mx.toFixed(3));
-      root.style.setProperty("--my", my.toFixed(3));
-      raf = requestAnimationFrame(loop);
+    let running = false;
+    const apply = () => {
+      const dx = tx - mx;
+      const dy = ty - my;
+      const settled = Math.abs(dx) < 0.002 && Math.abs(dy) < 0.002;
+      if (settled) {
+        mx = tx;
+        my = ty;
+      } else {
+        mx += dx * 0.1;
+        my += dy * 0.1;
+      }
+      const vals: Array<[string, string]> = [
+        ["--sy", String(Math.round(sy))],
+        ["--mx", mx.toFixed(3)],
+        ["--my", my.toFixed(3)],
+      ];
+      const heroVisible = sy < innerHeight * 1.4;
+      [...(heroVisible && hero ? [hero] : []), ...orbs].forEach((el) => vals.forEach(([k, v]) => el.style.setProperty(k, v)));
+      if (settled) running = false;
+      else raf = requestAnimationFrame(apply);
+    };
+    const kick = () => {
+      if (still || running) return;
+      running = true;
+      raf = requestAnimationFrame(apply);
     };
     const onScroll = () => {
       sy = scrollY;
+      kick();
     };
-    sy = scrollY;
     if (!still) {
-      raf = requestAnimationFrame(loop);
+      kick();
       addEventListener("scroll", onScroll, { passive: true });
       cleanups.push(() => {
         cancelAnimationFrame(raf);
@@ -53,9 +76,11 @@ export default function Immersive() {
       });
     }
 
-    /* ---- pointer: glow, parallax target, card tilt + spotlight ---- */
+    /* ---- pointer: glow, parallax target, card tilt + spotlight (handled once per frame) ---- */
     let glowTimer = 0;
     let hot: HTMLElement | null = null;
+    let pending: PointerEvent | null = null;
+    let pRaf = 0;
     const clearHot = () => {
       if (hot) {
         hot.style.transform = "";
@@ -63,10 +88,10 @@ export default function Immersive() {
         hot = null;
       }
     };
-    const onMove = (e: PointerEvent) => {
-      if (still) return;
-      tx = (e.clientX / innerWidth - 0.5) * 2;
-      ty = (e.clientY / innerHeight - 0.5) * 2;
+    const handle = () => {
+      pRaf = 0;
+      const e = pending;
+      if (!e) return;
       const g = glow.current;
       if (g) {
         g.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
@@ -90,6 +115,14 @@ export default function Immersive() {
       }
       hot = el;
     };
+    const onMove = (e: PointerEvent) => {
+      if (still) return;
+      tx = (e.clientX / innerWidth - 0.5) * 2;
+      ty = (e.clientY / innerHeight - 0.5) * 2;
+      kick();
+      pending = e;
+      if (!pRaf) pRaf = requestAnimationFrame(handle);
+    };
     const onLeave = () => {
       clearHot();
       glow.current?.classList.remove("on");
@@ -100,6 +133,7 @@ export default function Immersive() {
       removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerleave", onLeave);
       clearTimeout(glowTimer);
+      cancelAnimationFrame(pRaf);
     });
 
     /* ---- scene reveals (replay each time a section comes back into view) ---- */
@@ -131,6 +165,7 @@ export default function Immersive() {
     cleanups.push(() => rio.disconnect());
 
     /* ---- animated data-network background ---- */
+    const initCanvas = () => {
     const cv = canvas.current;
     if (cv) {
       const ctx = cv.getContext("2d");
@@ -158,7 +193,7 @@ export default function Immersive() {
           cv.style.width = `${W}px`;
           cv.style.height = `${H}px`;
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          const n = Math.round(Math.min(W < 700 ? 34 : 70, (W * H) / 20000));
+          const n = Math.round(Math.min(W < 700 ? 22 : 50, (W * H) / 26000));
           pts = Array.from({ length: n }, () => ({
             x: Math.random() * W,
             y: Math.random() * H,
@@ -216,9 +251,12 @@ export default function Immersive() {
           }
         };
         let frame = 0;
-        const tick = () => {
-          if (!document.hidden) draw();
+        let lastT = 0;
+        const tick = (t: number) => {
           frame = requestAnimationFrame(tick);
+          if (document.hidden || t - lastT < 33) return; // ~30 fps is plenty for slow drifting dots
+          lastT = t;
+          draw();
         };
         readColor();
         size();
@@ -236,6 +274,11 @@ export default function Immersive() {
         });
       }
     }
+    };
+    // Start the background after the page has painted and the browser is idle, so it never delays first load.
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
+    const idle = w.requestIdleCallback ? w.requestIdleCallback(initCanvas, { timeout: 2000 }) : window.setTimeout(initCanvas, 800);
+    cleanups.push(() => (w.cancelIdleCallback ? w.cancelIdleCallback(idle) : clearTimeout(idle)));
 
     return () => cleanups.forEach((c) => c());
   }, []);

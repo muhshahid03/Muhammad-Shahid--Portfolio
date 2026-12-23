@@ -41,7 +41,7 @@ export const viewport: Viewport = {
 };
 
 /* Applies a saved theme before first paint, so there is no flash of the wrong theme. */
-const THEME_SCRIPT = `try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")document.documentElement.setAttribute("data-theme",s)}catch(e){}`;
+const THEME_SCRIPT = `try{if(sessionStorage.getItem("intro"))document.documentElement.classList.add("seen");else sessionStorage.setItem("intro","1")}catch(e){}try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")document.documentElement.setAttribute("data-theme",s)}catch(e){}`;
 
 const JSON_LD = JSON.stringify({
   "@context": "https://schema.org",
@@ -71,6 +71,8 @@ const JSON_LD = JSON.stringify({
   ],
 }).replace(/</g, "\\u003c");
 
+const FONT_SCRIPT = `var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap";document.head.appendChild(l)`;
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" data-theme="dark" suppressHydrationWarning>
@@ -79,11 +81,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON_LD }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link
-          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
-          rel="stylesheet"
-        />
+        {/* Fonts load without blocking the first paint; text shows in a fallback font and swaps when ready. */}
+        <script dangerouslySetInnerHTML={{ __html: FONT_SCRIPT }} />
+        <noscript>
+          {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+          <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+        </noscript>
       </head>
       <body>{children}</body>
     </html>

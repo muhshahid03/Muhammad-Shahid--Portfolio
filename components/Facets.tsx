@@ -53,7 +53,7 @@ export default function Facets() {
     };
     const size = () => {
       const rect = cv.getBoundingClientRect();
-      const d = Math.min(devicePixelRatio || 1, 2);
+      const d = Math.min(devicePixelRatio || 1, 1.5);
       W = rect.width;
       H = rect.height;
       cv.width = W * d;
@@ -88,9 +88,13 @@ export default function Facets() {
         ctx.fill();
       });
     };
+    let last = 0;
     const loop = (t: number) => {
-      if (running) draw(t);
       raf = requestAnimationFrame(loop);
+      // The colour drift is slow, so ~24 fps looks identical and costs far less on phones.
+      if (!running || document.hidden || t - last < 42) return;
+      last = t;
+      draw(t);
     };
     const onResize = () => {
       size();
