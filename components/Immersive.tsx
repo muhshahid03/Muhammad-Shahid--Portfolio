@@ -130,7 +130,9 @@ export default function Immersive() {
         ["--my", my.toFixed(3)],
       ];
       const heroVisible = sy < innerHeight * 1.4;
-      [...(heroVisible && hero ? [hero] : []), ...orbs].forEach((el) => vals.forEach(([k, v]) => el.style.setProperty(k, v)));
+      if (heroVisible && hero) vals.forEach(([k, v]) => hero.style.setProperty(k, v));
+      // The orbs follow the mouse only; they are fixed on screen, so scrolling never needs to move them.
+      if (!settled) orbs.forEach((el) => vals.slice(1).forEach(([k, v]) => el.style.setProperty(k, v)));
       if (settled) running = false;
       else raf = requestAnimationFrame(apply);
     };
@@ -139,11 +141,21 @@ export default function Immersive() {
       running = true;
       raf = requestAnimationFrame(apply);
     };
+    /* While the page is moving, background effects stand down (class "scrolling" on <html>), so the browser spends
+       every frame on scrolling itself. They resume ~150 ms after the scroll stops. */
+    let scrollTimer = 0;
     const onScroll = () => {
       sy = scrollY;
       kick();
+      if (!root.classList.contains("scrolling")) root.classList.add("scrolling");
+      clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(() => root.classList.remove("scrolling"), 150);
     };
     if (!still) {
+      cleanups.push(() => {
+        clearTimeout(scrollTimer);
+        root.classList.remove("scrolling");
+      });
       kick();
       addEventListener("scroll", onScroll, { passive: true });
       cleanups.push(() => {
@@ -330,7 +342,7 @@ export default function Immersive() {
         let lastT = 0;
         const tick = (t: number) => {
           frame = requestAnimationFrame(tick);
-          if (document.hidden || t - lastT < 33) return; // ~30 fps is plenty for slow drifting dots
+          if (document.hidden || root.classList.contains("scrolling") || t - lastT < 33) return; // ~30 fps is plenty for slow drifting dots
           lastT = t;
           draw();
         };

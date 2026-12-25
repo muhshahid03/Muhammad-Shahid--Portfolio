@@ -92,7 +92,7 @@ export default function Facets() {
     const loop = (t: number) => {
       raf = requestAnimationFrame(loop);
       // The colour drift is slow, so ~24 fps looks identical and costs far less on phones.
-      if (!running || document.hidden || t - last < 42) return;
+      if (!running || document.hidden || document.documentElement.classList.contains("scrolling") || t - last < 42) return;
       last = t;
       draw(t);
     };

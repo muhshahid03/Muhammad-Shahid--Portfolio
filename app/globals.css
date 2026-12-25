@@ -854,8 +854,8 @@ html { scroll-padding-top: 100px; }
 .fx-canvas, .fx-orb, .fx-glow, .rail { display: none; }
 html.immersive .fx-canvas { display: block; position: fixed; inset: 0; z-index: 0; pointer-events: none; }
 html.immersive .fx-orb { display: block; position: fixed; border-radius: 50%; pointer-events: none; z-index: 0; }
-.fx-orb.o1 { width: min(46vw, 620px); height: min(46vw, 620px); background: radial-gradient(circle, #2f63f0 0%, transparent 68%); opacity: .3; left: -12vw; top: 18vh; translate: calc(var(--mx, 0) * -30px) calc(var(--sy, 0) * -0.12px); }
-.fx-orb.o2 { width: min(38vw, 520px); height: min(38vw, 520px); background: radial-gradient(circle, #f2b705 0%, transparent 68%); opacity: .12; right: -10vw; top: 55vh; translate: calc(var(--mx, 0) * 24px) calc(var(--sy, 0) * -0.22px); }
+.fx-orb.o1 { width: min(46vw, 620px); height: min(46vw, 620px); background: radial-gradient(circle, #2f63f0 0%, transparent 68%); opacity: .3; left: -12vw; top: 18vh; translate: calc(var(--mx, 0) * -30px) 0; }
+.fx-orb.o2 { width: min(38vw, 520px); height: min(38vw, 520px); background: radial-gradient(circle, #f2b705 0%, transparent 68%); opacity: .12; right: -10vw; top: 55vh; translate: calc(var(--mx, 0) * 24px) 0; }
 html.immersive .fx-glow { display: block; position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 5; pointer-events: none; }
 .fx-glow::before { content: ""; position: absolute; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 20%, transparent), transparent 65%); opacity: 0; transition: opacity .4s ease; }
 .fx-glow.on::before { opacity: 1; }
@@ -973,3 +973,28 @@ html.immersive .rail a.on { background: var(--amber); box-shadow: 0 0 10px 2px c
   .rail-label.show { opacity: 1; translate: -50% 0; }
   html.immersive .footer { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 }
+
+/* ===== Scroll smoothness pass ===== */
+/* 1. No scroll-snap: it fought the wheel and trackpad between sections. */
+html.immersive:not(.immersive-still) { scroll-snap-type: none !important; }
+html.immersive main > section { scroll-snap-align: none !important; }
+
+/* 2. Header: a see-through blur over a moving background is re-computed every frame. A near-solid bar looks the same and is free. */
+.topbar { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: color-mix(in srgb, var(--bg) 90%, transparent) !important; }
+.topbar nav, .topbar #site-nav { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+
+/* 3. Loops that keep running pause while scrolling. */
+html.scrolling .ticker-track, html.scrolling .spin, html.scrolling .caret, html.scrolling .story-caret { animation-play-state: paused; }
+
+/* 4. Section reveal: opacity and a small lift only (no scale), quicker. Cards already have their own scroll reveal. */
+.scene > .wrap { transition: opacity .5s ease, transform .5s ease; }
+.scene:not(.in-view) > .wrap { opacity: 0; transform: translateY(24px); }
+
+/* 5. Cards get their own layer only while hovered, not all at once. */
+html.immersive :is(.svc, .skill, .tile, .card) { will-change: auto; }
+html.immersive :is(.svc, .skill, .tile, .card).is-hot { will-change: transform; }
+.btn { will-change: auto; }
+
+
+.scene > .wrap { transition: opacity .45s ease; }
+.scene:not(.in-view) > .wrap { opacity: 0; transform: none; }
