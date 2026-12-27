@@ -15,22 +15,7 @@ interface Job {
 }
 
 const JOBS: Job[] = [
-  {
-    when: "Jun 2025 to present",
-    title: "Data Analyst",
-    where: "Parts Synergy Inc \u00b7 United States (remote)",
-    summary:
-      "Problem: a catalogue of 3M+ automotive products is sold on Amazon, eBay, Walmart, Shopify and B2B platforms, and a wrong price, quantity or listing on any channel loses a sale.",
-    bullets: [
-      "Keep price and quantity updates accurate across every channel for the full 3M+ product catalogue.",
-      "Compare vendor products against competitors, then set selling prices with the right markups so margins hold.",
-      "Create, fix and improve product listings, and process orders in the order management system (OMS).",
-      gap("price or quantity errors before and after, for example % fewer wrong prices"),
-      gap("products or listings updated per week, and the time the routine saves"),
-      gap("sales or margin effect of the pricing work, for example X% more sales or Y% better margin"),
-    ],
-    tags: ["Excel", "Power Query", "Power BI", "Google Sheets", "SQL", "Python", "ClickUp"],
-  },
+
   {
     when: "Jun 2025 to present",
     title: "Data Analyst",
