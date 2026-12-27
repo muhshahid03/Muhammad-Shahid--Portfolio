@@ -1,5 +1,6 @@
 import ToolStory from "./ToolStory";
 import { GapChip } from "./Gap";
+import Chapter from "./Chapter";
 
 const SKILLS: { title: string; text: string; proof: string; gap: string }[] = [
   {
@@ -33,8 +34,9 @@ export default function Skills() {
     <section id="skills" className="section">
       <div className="wrap">
         <div className="section-head">
+          <Chapter n={7} />
           <h2>
-            <span className="num">05</span>Skills
+            <span className="num">07</span>Skills: the tools I fix it with
           </h2>
           <p>Each skill with the work that proves it.</p>
         </div>

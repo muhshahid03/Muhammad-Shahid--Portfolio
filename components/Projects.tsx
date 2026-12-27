@@ -1,14 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CASES } from "@/lib/cases";
+import Chapter from "./Chapter";
 
 export default function Projects() {
   return (
     <section id="projects" className="section alt">
       <div className="wrap">
         <div className="section-head">
+          <Chapter n={3} />
           <h2>
-            <span className="num">02</span>Case studies
+            <span className="num">03</span>Case studies: the proof
           </h2>
           <p>Three projects, each with the problem, what I found, how I solved it and what changed.</p>
         </div>

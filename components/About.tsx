@@ -1,4 +1,5 @@
 import { CheckIcon } from "./icons";
+import Chapter from "./Chapter";
 
 const CHECKS = [
   { cls: "c-green", text: "Excel and Power BI for Dashboards and Reporting" },
@@ -19,8 +20,9 @@ export default function About() {
     <section id="about" className="section alt">
       <div className="wrap">
         <div className="section-head">
+          <Chapter n={2} />
           <h2>
-            <span className="num">01</span>About
+            <span className="num">02</span>Someone has to own the data
           </h2>
         </div>
         <div className="about2">

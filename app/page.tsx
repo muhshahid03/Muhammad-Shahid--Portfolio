@@ -12,10 +12,8 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import { ToTopButtons } from "@/components/ToTop";
 import Immersive from "@/components/Immersive";
-import PulseGraph from "@/components/PulseGraph";
-import { NAV } from "@/lib/data";
-
-const NODES = [{ id: "top", label: "Home" }, ...NAV];
+import Bridge from "@/components/Bridge";
+import StoryThread from "@/components/StoryThread";
 
 export default function Home() {
   return (
@@ -25,20 +23,28 @@ export default function Home() {
       </div>
       <div className="progress" aria-hidden="true"></div>
       <Immersive />
-      <PulseGraph nodes={NODES} />
+      <StoryThread />
 
       <DetailProvider>
         <Topbar />
 
         <main id="top">
           <Hero />
+          <Bridge from={1} />
           <About />
+          <Bridge from={2} />
           <Projects />
+          <Bridge from={3} />
           <Experience />
+          <Bridge from={4} />
           <Process />
+          <Bridge from={5} />
           <ConnectGraph />
+          <Bridge from={6} />
           <Skills />
+          <Bridge from={7} />
           <Services />
+          <Bridge from={8} />
           <Contact />
         </main>
       </DetailProvider>

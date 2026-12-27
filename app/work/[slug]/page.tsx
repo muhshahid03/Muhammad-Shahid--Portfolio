@@ -6,16 +6,7 @@ import { CASES, caseBySlug, type Item } from "@/lib/cases";
 import { SHOW_GAPS, isGap } from "@/components/Gap";
 import Footer from "@/components/Footer";
 import { SITE_URL } from "@/lib/site";
-import PulseGraph from "@/components/PulseGraph";
 
-const NODES = [
-  { id: "top", label: "Overview" },
-  { id: "problem", label: "Problem" },
-  { id: "audit", label: "Audit" },
-  { id: "solution", label: "Solution" },
-  { id: "results", label: "Results" },
-  { id: "impact", label: "Impact" },
-];
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -72,7 +63,6 @@ export default async function CasePage({ params }: Props) {
           </Link>
         </div>
       </header>
-      <PulseGraph nodes={NODES} />
       <main className="cs-page" id="top">
         <div className="wrap cs-wrap">
           <p className="cs-no">Case study {i + 1} of {CASES.length}</p>

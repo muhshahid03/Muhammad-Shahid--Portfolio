@@ -7,6 +7,7 @@ export default function Hero() {
     <section className="hero">
       <div className="wrap hero-grid">
         <div className="hero-copy">
+          <p className="chapter">Chapter 1 <span aria-hidden="true">&middot;</span> The mess</p>
           <p className="eyebrow">Muhammad Shahid Zafar &middot; E-commerce data analyst</p>
           <h1 className="pos">
             <span className="w">

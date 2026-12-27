@@ -3,6 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { matchesTags } from "@/lib/data";
 import { SHOW_GAPS, gap, isGap, type GapItem } from "./Gap";
+import Chapter from "./Chapter";
 
 interface Job {
   when: string;
@@ -114,8 +115,9 @@ export default function Experience() {
     <section id="experience" className="section">
       <div className="wrap">
         <div className="section-head">
+          <Chapter n={4} />
           <h2>
-            <span className="num">03</span>Experience
+            <span className="num">04</span>Experience: where I learned it
           </h2>
           <p>For each role: the problem I was there to solve, what I did, and what it changed for the business.</p>
         </div>

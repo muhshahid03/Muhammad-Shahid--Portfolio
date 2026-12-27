@@ -1,5 +1,6 @@
 import { RESUME } from "@/lib/data";
 import { GapChip } from "./Gap";
+import Chapter from "./Chapter";
 
 const SERVICES = [
   {
@@ -57,8 +58,9 @@ export default function Services() {
     <section id="services" className="section">
       <div className="wrap">
         <div className="section-head">
+          <Chapter n={8} />
           <h2>
-            <span className="num">06</span>What I can do for you
+            <span className="num">08</span>What I can do for you
           </h2>
           <p>Four services, each with the work that backs it up. Online sellers first, then anyone with messy data.</p>
         </div>

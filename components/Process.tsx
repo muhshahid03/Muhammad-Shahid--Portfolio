@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { SHOW_GAPS } from "./Gap";
+import Chapter from "./Chapter";
 
 /** My own method for catalogue data. Each step says what I do, what it catches and what the owner gets. */
 const STEPS = [
@@ -40,8 +41,9 @@ export default function Process() {
     <section id="process" className="section">
       <div className="wrap">
         <div className="section-head">
+          <Chapter n={5} />
           <h2>
-            <span className="num">04</span>My process: the 5C catalogue check
+            <span className="num">05</span>My process: the 5C catalogue check
           </h2>
           <p>
             The method I use on catalogue data: Count, Catch, Correct, Compare, Check. Each step has one job and one thing
