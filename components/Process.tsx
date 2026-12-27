@@ -43,7 +43,7 @@ export default function Process() {
         <div className="section-head">
           <Chapter n={5} />
           <h2>
-            <span className="num">05</span>My process: the 5C catalogue check
+            <span className="num">05</span>Where spreadsheets stop: the 5C check
           </h2>
           <p>
             The method I use on catalogue data: Count, Catch, Correct, Compare, Check. Each step has one job and one thing

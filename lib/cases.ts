@@ -18,6 +18,10 @@ export interface CaseStudy {
   approach: { title: string; text: string }[];
   results: Item[];
   impact: Item[];
+  /** Before / after, and a three-step trace from a metric to the record and its source. Real facts only. */
+  before: string;
+  after: string;
+  trace: { metric: string; record: string; source: string };
 }
 
 export const CASES: CaseStudy[] = [
@@ -60,6 +64,9 @@ export const CASES: CaseStudy[] = [
       "The business can see where sales come from and which products and locations deserve attention, instead of guessing from separate exports.",
       gap("a decision or action the report led to, and its effect on sales, for example a product or state that was prioritised"),
     ],
+    before: "Sales, products and reviews sat in separate exports. Finding which states and products drive revenue meant opening several files.",
+    after: "One report: ₹89.08M in sales and 120K units, from the company overview down to a single product.",
+    trace: { metric: "₹89.08M in sales", record: "Maharashtra, then Bengaluru, then the top product", source: "The joined sales, product and review tables" },
   },
   {
     slug: "electronics-sales-dashboard",
@@ -98,6 +105,9 @@ export const CASES: CaseStudy[] = [
       "Teams can plan from one shared set of numbers instead of separate spreadsheets.",
       gap("a decision management made from the report and its commercial effect"),
     ],
+    before: "Sales, marketing and operations each looked at their own slice and planned from different numbers.",
+    after: "Three years of sales (2021 to 2023) in one interactive report that every team filters for itself.",
+    trace: { metric: "Revenue trend by year", record: "One region, product or supervisor", source: "Sales tables prepared in Power Query" },
   },
   {
     slug: "retail-sales-eda",
@@ -131,6 +141,9 @@ export const CASES: CaseStudy[] = [
       "Stock and marketing budget can follow the data: more of what sells in peak months, and more attention on the customers who spend most.",
       gap("an estimated effect on sales or stock cost if the recommendations are followed"),
     ],
+    before: "A retailer did not know when sales peak or which customers matter most.",
+    after: "Peak periods found from monthly trends, and customers grouped by RFM so the best ones can be targeted.",
+    trace: { metric: "Monthly sales trend", record: "A customer segment by recency, frequency and spend", source: "The cleaned retail sales dataset" },
   },
 ];
 

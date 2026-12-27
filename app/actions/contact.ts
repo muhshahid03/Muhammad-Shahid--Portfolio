@@ -94,7 +94,7 @@ export async function sendContact(_prev: ContactState, fd: FormData): Promise<Co
       text: `Name: ${name}\nEmail: ${email}\nSubject: ${subject || "(none)"}\n\n${message}`,
       html: `<p><strong>Name:</strong> ${escapeHtml(name)}<br><strong>Email:</strong> ${escapeHtml(email)}<br><strong>Subject:</strong> ${escapeHtml(subject || "(none)")}</p><p style="white-space:pre-wrap">${escapeHtml(message)}</p>`,
     });
-    return { status: "success", message: "Thanks! Your message has been sent. I'll reply by email soon." };
+    return { status: "success", message: "Thanks! You are a node on my graph now. I'll reply by email soon." };
   } catch (err) {
     console.error("Contact form: sending failed:", err);
     return { status: "error", message: "Sorry, your message couldn't be sent. Please try again, or email me directly." };

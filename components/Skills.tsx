@@ -1,4 +1,5 @@
 import ToolStory from "./ToolStory";
+import StartSteps from "./StartSteps";
 import { GapChip } from "./Gap";
 import Chapter from "./Chapter";
 
@@ -34,9 +35,9 @@ export default function Skills() {
     <section id="skills" className="section">
       <div className="wrap">
         <div className="section-head">
-          <Chapter n={7} />
+          <Chapter n={11} />
           <h2>
-            <span className="num">07</span>Skills: the tools I fix it with
+            <span className="num">11</span>Skills: the tools I fix it with
           </h2>
           <p>Each skill with the work that proves it.</p>
         </div>
@@ -53,6 +54,7 @@ export default function Skills() {
             </div>
           ))}
         </div>
+        <StartSteps />
         <p className="exploring">
           <strong>Also in my daily work:</strong> ClickUp for task management, order management systems (OMS), web
           scraping tools, marketplace listing tools. <strong>In progress:</strong> machine learning with scikit-learn and

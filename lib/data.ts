@@ -9,11 +9,11 @@ export const LINKS = {
 } as const;
 
 export const NAV = [
+  { id: "connect", label: "Map" },
+  { id: "process", label: "Method" },
+  { id: "ask", label: "Ask" },
+  { id: "projects", label: "Proof" },
   { id: "about", label: "About" },
-  { id: "projects", label: "Case studies" },
-  { id: "experience", label: "Experience" },
-  { id: "process", label: "Process" },
-  { id: "skills", label: "Skills" },
   { id: "services", label: "Services" },
   { id: "contact", label: "Contact" },
 ] as const;

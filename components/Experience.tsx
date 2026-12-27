@@ -115,9 +115,8 @@ export default function Experience() {
     <section id="experience" className="section">
       <div className="wrap">
         <div className="section-head">
-          <Chapter n={4} />
           <h2>
-            <span className="num">04</span>Experience: where I learned it
+            <span className="num">09</span>Experience: where I learned it
           </h2>
           <p>For each role: the problem I was there to solve, what I did, and what it changed for the business.</p>
         </div>

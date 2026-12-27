@@ -96,9 +96,9 @@ export default function Contact() {
     <section id="contact" className="section">
       <div className="wrap">
         <div className="section-head">
-          <Chapter n={9} />
+          <Chapter n={12} />
           <h2>
-            <span className="num">09</span>Contact: your move
+            <span className="num">12</span>Contact: your move
           </h2>
           <p>Two fields, one click. I reply by email, usually within a day.</p>
         </div>

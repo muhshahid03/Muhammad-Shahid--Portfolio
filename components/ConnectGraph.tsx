@@ -136,7 +136,8 @@ export default function ConnectGraph() {
     <section id="connect" className="connect" ref={root} aria-label="How your data connects">
       <div className="connect-stage">
         <div className="connect-head">
-          <p className="eyebrow">Chapter 6 &middot; The connection</p>
+          <p className="chapter">Chapter 3 &middot; The map</p>
+          <h2 className="connect-title">Your whole store, mapped</h2>
           <div className="connect-caps">
             {data.captions.map((c) => (
               <p key={c.text} className="connect-cap" style={{ "--a": c.a, "--b": c.b } as CSSProperties}>

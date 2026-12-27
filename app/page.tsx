@@ -12,6 +12,10 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import { ToTopButtons } from "@/components/ToTop";
 import Immersive from "@/components/Immersive";
+import Manifesto from "@/components/Manifesto";
+import Lineage from "@/components/Lineage";
+import AskGraph from "@/components/AskGraph";
+import Architecture from "@/components/Architecture";
 import Bridge from "@/components/Bridge";
 import StoryThread from "@/components/StoryThread";
 
@@ -31,20 +35,27 @@ export default function Home() {
         <main id="top">
           <Hero />
           <Bridge from={1} />
-          <About />
+          <Manifesto />
           <Bridge from={2} />
-          <Projects />
+          <ConnectGraph />
           <Bridge from={3} />
-          <Experience />
+          <Lineage />
           <Bridge from={4} />
           <Process />
           <Bridge from={5} />
-          <ConnectGraph />
+          <AskGraph />
           <Bridge from={6} />
-          <Skills />
+          <Architecture />
           <Bridge from={7} />
-          <Services />
+          <Projects />
           <Bridge from={8} />
+          <About />
+          <Experience />
+          <Bridge from={9} />
+          <Services />
+          <Bridge from={10} />
+          <Skills />
+          <Bridge from={11} />
           <Contact />
         </main>
       </DetailProvider>
