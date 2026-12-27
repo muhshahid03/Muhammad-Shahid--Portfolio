@@ -1,12 +1,10 @@
 import Image from "next/image";
 import { POSITIONING_LONG, RESUME } from "@/lib/data";
-import Facets from "./Facets";
 import { DownloadIcon } from "./icons";
 
 export default function Hero() {
   return (
     <section className="hero">
-      <Facets />
       <div className="wrap hero-grid">
         <div className="hero-copy">
           <p className="eyebrow">Muhammad Shahid Zafar &middot; E-commerce data analyst</p>

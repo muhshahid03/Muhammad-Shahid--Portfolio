@@ -1,7 +1,4 @@
-"use client";
-
 import type { CSSProperties } from "react";
-import { useInView } from "./useInView";
 import { SHOW_GAPS } from "./Gap";
 
 /** My own method for catalogue data. Each step says what I do, what it catches and what the owner gets. */
@@ -39,7 +36,6 @@ const STEPS = [
 ];
 
 export default function Process() {
-  const [ref, seen] = useInView<HTMLDivElement>(0.3);
   return (
     <section id="process" className="section">
       <div className="wrap">
@@ -52,8 +48,8 @@ export default function Process() {
             you receive.
           </p>
         </div>
-        <div className="flow-wrap" ref={ref}>
-          <ol className={`flow${seen ? " in" : ""}`}>
+        <div className="flow-wrap">
+          <ol className="flow in">
             <span className="flow-line" aria-hidden="true" />
             {STEPS.map((s, i) => (
               <li key={s.title} className="flow-step" style={{ "--i": i } as CSSProperties}>

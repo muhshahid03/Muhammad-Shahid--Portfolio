@@ -11,6 +11,10 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import { ToTopButtons } from "@/components/ToTop";
 import Immersive from "@/components/Immersive";
+import PulseGraph from "@/components/PulseGraph";
+import { NAV } from "@/lib/data";
+
+const NODES = [{ id: "top", label: "Home" }, ...NAV];
 
 export default function Home() {
   return (
@@ -20,6 +24,7 @@ export default function Home() {
       </div>
       <div className="progress" aria-hidden="true"></div>
       <Immersive />
+      <PulseGraph nodes={NODES} />
 
       <DetailProvider>
         <Topbar />

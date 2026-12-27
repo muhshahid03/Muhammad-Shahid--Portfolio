@@ -5,7 +5,8 @@ import { useInView } from "./useInView";
 
 /* ---------- helpers ---------- */
 
-const reduced = () => typeof window !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+/** The tool story is shown in its finished state: the pulse graph is the one moving element on the page. */
+const reduced = () => true;
 
 /** Reveals `total` characters over time once `start` is true. */
 function useTyped(total: number, start: boolean, perTick = 2, tickMs = 22) {
