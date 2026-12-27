@@ -6,15 +6,15 @@ import { CASES, caseBySlug, type Item } from "@/lib/cases";
 import { SHOW_GAPS, isGap } from "@/components/Gap";
 import Footer from "@/components/Footer";
 import { SITE_URL } from "@/lib/site";
-import PulseGraph from "@/components/PulseGraph";
+import CubeStory from "@/components/CubeStory";
 
 const NODES = [
-  { id: "top", label: "Overview" },
-  { id: "problem", label: "Problem" },
-  { id: "audit", label: "Audit" },
-  { id: "solution", label: "Solution" },
-  { id: "results", label: "Results" },
-  { id: "impact", label: "Impact" },
+  { id: "top", caption: "A business question, out of order" },
+  { id: "problem", caption: "Spot what is in the wrong place" },
+  { id: "audit", caption: "Check the data piece by piece" },
+  { id: "solution", caption: "Fix it in a fixed order of moves" },
+  { id: "results", caption: "Almost there: the results" },
+  { id: "impact", caption: "Solved: what it meant for the business" },
 ];
 
 type Props = { params: Promise<{ slug: string }> };
@@ -72,7 +72,7 @@ export default async function CasePage({ params }: Props) {
           </Link>
         </div>
       </header>
-      <PulseGraph nodes={NODES} />
+      <CubeStory nodes={NODES} />
       <main className="cs-page" id="top">
         <div className="wrap cs-wrap">
           <p className="cs-no">Case study {i + 1} of {CASES.length}</p>

@@ -11,10 +11,20 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import { ToTopButtons } from "@/components/ToTop";
 import Immersive from "@/components/Immersive";
-import PulseGraph from "@/components/PulseGraph";
+import CubeStory from "@/components/CubeStory";
 import { NAV } from "@/lib/data";
 
-const NODES = [{ id: "top", label: "Home" }, ...NAV];
+const CAPTIONS: Record<string, string> = {
+  top: "Out of order: prices, stock and listings that don't match",
+  about: "Every wrong value is a piece in the wrong place",
+  projects: "Case studies: one move at a time",
+  experience: "Practice: fewer wrong pieces with every move",
+  process: "The 5C method: a fixed order that solves it",
+  skills: "Tools: the moves I use",
+  services: "Pick the layer you want fixed",
+  contact: "Solved: every channel in sync",
+};
+const NODES = [{ id: "top", caption: CAPTIONS.top }, ...NAV.map((n) => ({ id: n.id, caption: CAPTIONS[n.id] }))];
 
 export default function Home() {
   return (
@@ -24,7 +34,7 @@ export default function Home() {
       </div>
       <div className="progress" aria-hidden="true"></div>
       <Immersive />
-      <PulseGraph nodes={NODES} />
+      <CubeStory nodes={NODES} />
 
       <DetailProvider>
         <Topbar />
