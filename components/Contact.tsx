@@ -3,7 +3,6 @@
 import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { sendContact, type ContactState } from "@/app/actions/contact";
 import { EMAIL, LINKS, RESUME } from "@/lib/data";
-import Socials from "./Socials";
 import { FileIcon, MailIcon, PinIcon, WhatsAppIcon } from "./icons";
 
 /** Copy button in the contact list. */
@@ -97,13 +96,13 @@ export default function Contact() {
       <div className="wrap">
         <div className="section-head">
           <h2>
-            <span className="num">06</span>Contact
+            <span className="num">07</span>Contact
           </h2>
-          <p>Tell me about your project or role. Send a message here and I&apos;ll reply by email.</p>
+          <p>Two fields, one click. I reply by email, usually within a day.</p>
         </div>
         <div className="contact2">
           <form ref={formRef} className="cform" id="cform" noValidate onSubmit={onSubmit} aria-busy={pending}>
-            <h3>Let&apos;s work together</h3>
+            <h3>Send me one line about your store</h3>
             {/* Honeypot: hidden from people, filled in by spam bots. The name and label are deliberately
                 meaningless so browser autofill (which fills "company", "website", "phone"…) leaves it empty. */}
             <div className="hp" aria-hidden="true">
@@ -120,20 +119,6 @@ export default function Contact() {
               />
             </div>
             <div className="frow">
-              <label htmlFor="cf-name">Your name</label>
-              <input
-                id="cf-name"
-                name="name"
-                type="text"
-                autoComplete="name"
-                placeholder="Your name"
-                maxLength={100}
-                aria-invalid={!!fe.name}
-                aria-describedby={fe.name ? "cf-name-err" : undefined}
-              />
-              <FieldError id="cf-name-err" text={fe.name} />
-            </div>
-            <div className="frow">
               <label htmlFor="cf-email">Your email</label>
               <input
                 id="cf-email"
@@ -143,30 +128,18 @@ export default function Contact() {
                 placeholder="Your email"
                 maxLength={200}
                 aria-invalid={!!fe.email}
+                required
                 aria-describedby={fe.email ? "cf-email-err" : undefined}
               />
               <FieldError id="cf-email-err" text={fe.email} />
-            </div>
-            <div className="frow">
-              <label htmlFor="cf-subject">Subject</label>
-              <input
-                id="cf-subject"
-                name="subject"
-                type="text"
-                placeholder="Subject (optional)"
-                maxLength={150}
-                aria-invalid={!!fe.subject}
-                aria-describedby={fe.subject ? "cf-subject-err" : undefined}
-              />
-              <FieldError id="cf-subject-err" text={fe.subject} />
             </div>
             <div className="frow">
               <label htmlFor="cf-msg">Message</label>
               <textarea
                 id="cf-msg"
                 name="message"
-                rows={5}
-                placeholder="How can I help?"
+                rows={4}
+                placeholder="Tell me about your store and the data problem"
                 maxLength={5000}
                 aria-invalid={!!fe.message}
                 aria-describedby={fe.message ? "cf-msg-err" : undefined}
@@ -174,7 +147,7 @@ export default function Contact() {
               <FieldError id="cf-msg-err" text={fe.message} />
             </div>
             <button className="btn primary" type="submit" disabled={pending}>
-              {pending ? "Sending…" : "Send message"}
+              {pending ? "Sending…" : "Send"}
             </button>
             <p className={`fnote${state.status === "success" ? " is-ok" : state.status === "error" ? " is-err" : ""}`} id="fnote" role="status">
               {state.message}
@@ -202,7 +175,6 @@ export default function Contact() {
             <LinkRow href={RESUME} label="Resume" sub="Download my CV (PDF)" icon={<FileIcon />} download />
           </ul>
         </div>
-        <Socials className="contact-socials" />
       </div>
     </section>
   );

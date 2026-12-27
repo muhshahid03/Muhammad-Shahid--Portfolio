@@ -198,9 +198,6 @@ export default function Immersive() {
       el.style.setProperty("--gx", `${(px * 100).toFixed(1)}%`);
       el.style.setProperty("--gy", `${(py * 100).toFixed(1)}%`);
       el.classList.add("is-hot");
-      if (fine && el.matches(TILT)) {
-        el.style.transform = `perspective(900px) rotateX(${((0.5 - py) * 7).toFixed(2)}deg) rotateY(${((px - 0.5) * 9).toFixed(2)}deg) translateY(-3px)`;
-      }
       hot = el;
     };
     const onMove = (e: PointerEvent) => {
@@ -365,7 +362,7 @@ export default function Immersive() {
     };
     // Start the background after the page has painted and the browser is idle, so it never delays first load.
     const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
-    const idle = w.requestIdleCallback ? w.requestIdleCallback(initCanvas, { timeout: 2000 }) : window.setTimeout(initCanvas, 800);
+    const idle = w.requestIdleCallback ? w.requestIdleCallback(() => void initCanvas, { timeout: 2000 }) : window.setTimeout(() => void initCanvas, 800); // background canvas switched off: one moving element per section
     cleanups.push(() => (w.cancelIdleCallback ? w.cancelIdleCallback(idle) : clearTimeout(idle)));
 
     return () => cleanups.forEach((c) => c());

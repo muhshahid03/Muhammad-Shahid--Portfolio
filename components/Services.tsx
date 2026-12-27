@@ -1,30 +1,38 @@
 import { RESUME } from "@/lib/data";
-import ServiceFlow from "./ServiceFlow";
+import { GapChip } from "./Gap";
 
 const SERVICES = [
+  {
+    title: "E-commerce catalogue data",
+    text: "Prices, quantities and listings kept correct on Amazon, eBay, Walmart and your other channels.",
+    tags: ["Pricing", "Listings", "Order data", "Excel"],
+    gets: ["Updated price, quantity and listing files", "Competitor and markup comparisons", "A weekly routine you can repeat"],
+    proof: "Managing a 3M+ product catalogue across 4+ channels.",
+    gap: "errors fixed or sales gained for a catalogue client",
+  },
   {
     title: "Dashboards and reporting",
     text: "Power BI and Excel reports that answer a business question, with clean data models behind them.",
     tags: ["Power BI", "DAX", "Power Query", "Excel"],
     gets: ["An interactive Power BI report or Excel dashboard", "A tidy data model with documented measures", "A short walkthrough for your team"],
+    proof: "₹89.08M in sales and 120K units analysed in one Amazon sales report.",
+    gap: "a business outcome a dashboard produced",
   },
   {
     title: "Data cleaning and analysis",
     text: "Messy files turned into tables you can trust, using SQL and Python (Pandas, NumPy).",
     tags: ["SQL", "Python", "Pandas", "Google Sheets"],
     gets: ["Cleaned, typed tables ready to use", "Repeatable Power Query, SQL or Python steps", "A summary of what was fixed and found"],
+    proof: "98%+ data accuracy maintained through regular validation in a previous role.",
+    gap: "rows cleaned or errors removed in a recent project",
   },
   {
     title: "Web scraping and research",
     text: "Collecting public data at scale and organising it so it is ready to analyse.",
     tags: ["Python", "Scraping tools", "Google Sheets"],
     gets: ["A structured dataset in Sheets, CSV or a database", "The script or tool that collected it", "Notes on sources and limits"],
-  },
-  {
-    title: "E-commerce data management",
-    text: "Catalogue, pricing and listing data for marketplaces such as Amazon, eBay and Walmart.",
-    tags: ["Pricing", "Listings", "Order data", "ClickUp"],
-    gets: ["Updated price, quantity and listing files", "Competitor and markup comparisons", "A routine you can repeat every week"],
+    proof: "Property data scraped, cleaned and structured for a US real estate company.",
+    gap: "number of records collected",
   },
 ];
 
@@ -44,42 +52,15 @@ const FOR = [
   "Anyone who needs public data collected and organised",
 ];
 
-const FAQ = [
-  {
-    q: "How do we get started?",
-    a: "Send a message through the contact form or WhatsApp with a few lines about your goal and your data. I reply with questions and a simple plan.",
-  },
-  {
-    q: "What do you need from me?",
-    a: "Access to the data (files or exports), a description of the question you want answered, and a deadline if you have one.",
-  },
-  {
-    q: "How long does a project take?",
-    a: "It depends on the size of the data and what you need. I give an estimate after the brief, before any work starts.",
-  },
-  {
-    q: "Is my data safe?",
-    a: "I only use your data for your project. If you need an NDA, tell me and we can agree it before you share anything.",
-  },
-  {
-    q: "Which tools do you work with?",
-    a: "Power BI, Excel, Google Sheets, SQL databases (PostgreSQL, MySQL, SQL Server) and Python.",
-  },
-  {
-    q: "Can you keep it updated after delivery?",
-    a: "Yes. Repeatable routines, such as weekly price updates, can be set up, and ongoing work can be agreed separately.",
-  },
-];
-
 export default function Services() {
   return (
     <section id="services" className="section">
       <div className="wrap">
         <div className="section-head">
           <h2>
-            <span className="num">05</span>What I can do for you
+            <span className="num">06</span>What I can do for you
           </h2>
-          <p>Practical data work for small teams and online sellers, from the first message to the final handover.</p>
+          <p>Four services, each with the work that backs it up. Online sellers first, then anyone with messy data.</p>
         </div>
 
         <div className="svc-grid">
@@ -92,6 +73,10 @@ export default function Services() {
                   <li key={t}>{t}</li>
                 ))}
               </ul>
+              <p className="svc-proof">
+                <strong>Proof:</strong> {s.proof}
+              </p>
+              <GapChip>{s.gap}</GapChip>
               <p className="svc-get">You get</p>
               <ul className="svc-list">
                 {s.gets.map((g) => (
@@ -101,8 +86,6 @@ export default function Services() {
             </article>
           ))}
         </div>
-
-        <ServiceFlow />
 
         <div className="svc-meta">
           <div>
@@ -121,18 +104,6 @@ export default function Services() {
               ))}
             </ul>
           </div>
-        </div>
-
-        <div className="faq">
-          <div className="sub-head">
-            <h3>Questions you might have</h3>
-          </div>
-          {FAQ.map((f) => (
-            <details key={f.q}>
-              <summary>{f.q}</summary>
-              <p>{f.a}</p>
-            </details>
-          ))}
         </div>
 
         <div className="cta-band">
