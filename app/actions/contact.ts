@@ -56,18 +56,17 @@ export async function sendContact(_prev: ContactState, fd: FormData): Promise<Co
     return { status: "success", message: "Thanks! Your message has been sent." };
   }
 
-  const name = oneLine(field(fd, "name"));
+  const name = oneLine(field(fd, "name")) || "Website visitor";
   const email = field(fd, "email");
   const subject = oneLine(field(fd, "subject"));
   const message = field(fd, "message");
 
   const fieldErrors: ContactState["fieldErrors"] = {};
-  if (!name) fieldErrors.name = "Please enter your name.";
-  else if (name.length > LIMITS.name) fieldErrors.name = `Please keep your name under ${LIMITS.name} characters.`;
+  if (name.length > LIMITS.name) fieldErrors.name = `Please keep your name under ${LIMITS.name} characters.`;
   if (!email) fieldErrors.email = "Please enter your email so I can reply.";
   else if (email.length > LIMITS.email || !EMAIL_RE.test(email)) fieldErrors.email = "That email address doesn't look right.";
   if (subject.length > LIMITS.subject) fieldErrors.subject = `Please keep the subject under ${LIMITS.subject} characters.`;
-  if (message.length < 10) fieldErrors.message = "Please write a little more (at least 10 characters).";
+  if (message.length < 5) fieldErrors.message = "Please write a short message so I know how to help.";
   else if (message.length > LIMITS.message) fieldErrors.message = `Please keep your message under ${LIMITS.message} characters.`;
   if (Object.keys(fieldErrors).length) {
     return { status: "error", message: "Please fix the highlighted fields.", fieldErrors };
@@ -91,7 +90,7 @@ export async function sendContact(_prev: ContactState, fd: FormData): Promise<Co
       from: { name: "Portfolio contact form", address: user },
       to,
       replyTo: { name, address: email },
-      subject: `Portfolio: ${subject || `Message from ${name}`}`,
+      subject: `Portfolio: ${subject || `Message from ${email}`}`,
       text: `Name: ${name}\nEmail: ${email}\nSubject: ${subject || "(none)"}\n\n${message}`,
       html: `<p><strong>Name:</strong> ${escapeHtml(name)}<br><strong>Email:</strong> ${escapeHtml(email)}<br><strong>Subject:</strong> ${escapeHtml(subject || "(none)")}</p><p style="white-space:pre-wrap">${escapeHtml(message)}</p>`,
     });

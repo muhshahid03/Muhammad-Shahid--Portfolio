@@ -8,10 +8,10 @@ const CHECKS = [
 ];
 
 const TILES = [
-  { n: "3+", label: "Years of experience" },
-  { n: "4", label: "Data analysis roles" },
-  { n: "5", label: "Featured projects" },
   { n: "3M+", label: "Products managed" },
+  { n: "3+", label: "Years of experience" },
+  { n: "4+", label: "Sales channels" },
+  { n: "98%+", label: "Data accuracy held in a past role" },
 ];
 
 export default function About() {
@@ -25,15 +25,15 @@ export default function About() {
         </div>
         <div className="about2">
           <div className="about-left">
-            <h3 className="about-title">Turning data into decisions</h3>
+            <h3 className="about-title">Accurate catalogue data is what online sales run on</h3>
             <p>
-              I&apos;m a data analyst who builds reports and dashboards from many kinds of datasets, with a strong focus on
-              business intelligence. I like dashboards that are interactive and easy to read, so a manager can find the
-              answer without asking me.
+              When a price is wrong, stock is out of date or a listing is half-finished, the sale is lost or the order
+              goes wrong. I work with that data every day: I compare vendor products with competitors, set prices with
+              the right markups, keep quantities current across channels and fix listings.
             </p>
             <p>
-              I&apos;m learning data science and machine learning with Python, Pandas and NumPy, and I&apos;m open to
-              collaborating on data analysis projects.
+              I also build the Power BI dashboards and SQL and Python checks that show where the data is going wrong, so
+              the same problem does not come back next week.
             </p>
             <ul className="checks">
               {CHECKS.map((c) => (

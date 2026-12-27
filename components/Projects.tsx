@@ -1,187 +1,39 @@
-"use client";
-
 import Image from "next/image";
-import { forwardRef, useEffect, useRef, useState } from "react";
-import { CARD_PROJECTS, GALLERY_PROJECTS, matchesTags, type CardProject, type GalleryProject } from "@/lib/data";
-import { useOpenDetail } from "./DetailDialog";
-
-const ITEMS = [...GALLERY_PROJECTS, ...CARD_PROJECTS];
-const TAG_FILTERS = ["", "Power BI", "Python", "SQL"];
-
-function TagLine({ tags }: { tags: string[] }) {
-  return (
-    <p className="tag-line">
-      {tags.map((t) => (
-        <span key={t}>{t}</span>
-      ))}
-    </p>
-  );
-}
-
-const Gallery = forwardRef<HTMLElement, { p: GalleryProject; hidden: boolean }>(function Gallery({ p, hidden }, ref) {
-  const [idx, setIdx] = useState(0);
-  const shotRef = useRef<HTMLImageElement>(null);
-  const openDetail = useOpenDetail();
-  const shot = p.shots[idx];
-
-  const pick = (i: number) => {
-    setIdx(i);
-    shotRef.current?.animate?.([{ opacity: 0 }, { opacity: 1 }], {
-      duration: 350,
-      easing: "ease-out",
-    });
-  };
-
-  return (
-    <article ref={ref} className={`project${p.flip ? " flip" : ""}`} data-gallery="" data-cat={p.cat} hidden={hidden}>
-      <div className="project-media">
-        <Image
-          ref={shotRef}
-          className="main-shot"
-          src={shot.src}
-          alt={shot.alt}
-          width={p.width}
-          height={p.height}
-          sizes="(max-width: 900px) 100vw, 620px"
-          onClick={() =>
-            openDetail({
-              title: p.title,
-              tags: p.tags,
-              text: p.text,
-              link: p.link,
-              img: shot.src,
-              alt: shot.alt,
-              width: p.width,
-              height: p.height,
-            })
-          }
-        />
-        <div className="thumbs" role="group" aria-label="Choose a screenshot">
-          {p.shots.map((s, i) => (
-            <button
-              key={s.src}
-              type="button"
-              className={`thumb${i === idx ? " is-on" : ""}`}
-              data-src={s.src}
-              data-alt={s.alt}
-              onClick={() => pick(i)}
-            >
-              {s.label}
-            </button>
-          ))}
-        </div>
-      </div>
-      <div className="project-body">
-        <TagLine tags={p.tags} />
-        <h3>{p.title}</h3>
-        <p>{p.text}</p>
-        <ul>
-          {p.bullets.map((b) => (
-            <li key={b}>{b}</li>
-          ))}
-        </ul>
-        <a className="text-link" href={p.link}>
-          View on GitHub
-        </a>
-      </div>
-    </article>
-  );
-});
-
-const Card = forwardRef<HTMLElement, { p: CardProject; hidden: boolean }>(function Card({ p, hidden }, ref) {
-  return (
-    <article ref={ref} className="card" data-cat={p.cat} hidden={hidden}>
-      <TagLine tags={p.tags} />
-      <h3>{p.title}</h3>
-      <p>{p.text}</p>
-      <p className="note">{p.note}</p>
-      <a className="text-link" href={p.link}>
-        View on GitHub
-      </a>
-    </article>
-  );
-});
+import Link from "next/link";
+import { CASES } from "@/lib/cases";
 
 export default function Projects() {
-  const [tagFilter, setTagFilter] = useState("");
-  const [hidden, setHidden] = useState<boolean[]>(() => ITEMS.map(() => false));
-  const [count, setCount] = useState("");
-  const [animTick, setAnimTick] = useState(0);
-  const itemRefs = useRef<(HTMLElement | null)[]>([]);
-
-  // Fade the shown projects in after a tool filter is applied.
-  useEffect(() => {
-    if (!animTick) return;
-    itemRefs.current.forEach((el, i) => {
-      if (el && !hidden[i])
-        el.animate?.([{ opacity: 0, translate: "0 28px" }, { opacity: 1, translate: "0 0" }], {
-          duration: 350,
-          easing: "ease-out",
-        });
-    });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [animTick]);
-
-  const applyTag = (f: string) => {
-    setTagFilter(f);
-    const next = ITEMS.map((it) => !matchesTags(it.tags, f));
-    setHidden(next);
-    const shown = next.filter((h) => !h).length;
-    setCount(f ? `Showing ${shown} of ${ITEMS.length}` : "");
-    setAnimTick((t) => t + 1);
-  };
-
-  const g = GALLERY_PROJECTS.length;
-  const pairHidden = CARD_PROJECTS.every((_, i) => hidden[g + i]);
-  const setRef = (i: number) => (el: HTMLElement | null) => {
-    itemRefs.current[i] = el;
-  };
-
   return (
     <section id="projects" className="section alt">
       <div className="wrap">
         <div className="section-head">
           <h2>
-            <span className="num">03</span>Projects
+            <span className="num">02</span>Case studies
           </h2>
-          <p>Each one starts from a business question. Screenshots are from the real reports in my GitHub.</p>
+          <p>Three projects, each with the problem, what I found, how I solved it and what changed.</p>
         </div>
-        <div className="filters" role="group" aria-label="Filter projects by tool" data-filter-target="projects">
-          <span className="filters-label">Filter projects</span>
-          {TAG_FILTERS.map((f) => (
-            <button
-              key={f || "all"}
-              type="button"
-              className={`fchip${tagFilter === f ? " is-on" : ""}`}
-              data-f={f}
-              onClick={() => applyTag(f)}
-            >
-              {f || "All"}
-            </button>
-          ))}
-          <span className="filters-count" id="proj-count" aria-live="polite">
-            {count}
-          </span>
-        </div>
-
-        {GALLERY_PROJECTS.map((p, i) => (
-          <Gallery key={p.title} ref={setRef(i)} p={p} hidden={hidden[i]} />
-        ))}
-
-        <div className="pair" id="pair" hidden={pairHidden}>
-          {CARD_PROJECTS.map((p, i) => (
-            <Card key={p.title} ref={setRef(g + i)} p={p} hidden={hidden[g + i]} />
+        <div className="cs-grid">
+          {CASES.map((c, i) => (
+            <Link key={c.slug} href={`/work/${c.slug}`} className="cs-card">
+              <div className="cs-cover">
+                {c.cover ? (
+                  <Image src={c.cover.src} alt={c.cover.alt} width={c.width} height={c.height} sizes="(max-width: 860px) 92vw, 360px" />
+                ) : (
+                  <span className="cs-cover-text">{c.tags[0]}</span>
+                )}
+              </div>
+              <p className="cs-no">Case study {i + 1}</p>
+              <h3>{c.title}</h3>
+              <p className="cs-hook">{c.hook}</p>
+              <p className="tag-line">
+                {c.tags.map((t) => (
+                  <span key={t}>{t}</span>
+                ))}
+              </p>
+              <span className="cs-more">Read the case study &rarr;</span>
+            </Link>
           ))}
         </div>
-
-        <aside className="archive">
-          <h3>More in my analytics archive</h3>
-          <p>
-            The <a href="https://github.com/muhshahid03/Projects-of-Data-Analytics">Projects of Data Analytics</a>{" "}
-            repository holds the rest of my learning journey, including a Mall of Multan annual report workbook, a customer
-            segmentation analysis, a diabetes dataset study, an Oasis Infobyte internship project and a sales data analysis.
-          </p>
-        </aside>
       </div>
     </section>
   );

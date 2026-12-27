@@ -1,56 +1,38 @@
 import Image from "next/image";
-import type { CSSProperties } from "react";
-import { RESUME } from "@/lib/data";
+import { POSITIONING_LONG, RESUME } from "@/lib/data";
 import Facets from "./Facets";
-import Typed from "./Typed";
-import Socials from "./Socials";
-import { ChartIcon, CodeIcon, DatabaseIcon, DownloadIcon, GridIcon } from "./icons";
-
-const SATELLITES = [
-  { a: "0deg", title: "Power BI", icon: <ChartIcon /> },
-  { a: "90deg", title: "SQL", icon: <DatabaseIcon /> },
-  { a: "180deg", title: "Python", icon: <CodeIcon /> },
-  { a: "270deg", title: "Excel", icon: <GridIcon /> },
-];
+import { DownloadIcon } from "./icons";
 
 export default function Hero() {
   return (
     <section className="hero">
       <Facets />
-      <div className="blob b1" aria-hidden="true"></div>
-      <div className="blob b2" aria-hidden="true"></div>
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          <p className="hello">Hello, I&apos;m</p>
-          <h1>
+          <p className="eyebrow">Muhammad Shahid Zafar &middot; E-commerce data analyst</p>
+          <h1 className="pos">
             <span className="w">
-              <span>Muhammad</span>
+              <span>I fix the product data</span>
             </span>{" "}
             <span className="w hl">
-              <span>Shahid Zafar</span>
+              <span>behind your online store.</span>
             </span>
           </h1>
-          <Typed />
-          <p className="lead">
-            I turn raw sales and retail data into dashboards and analysis that managers can act on. My work is Power BI,
-            SQL, Python and Excel.
-          </p>
+          <p className="lead">{POSITIONING_LONG}</p>
           <div className="cta-row">
             <a className="btn primary" href="#projects">
-              See my projects
-            </a>
-            <a className="btn" href={RESUME} download>
-              Download CV <DownloadIcon />
+              Read the case studies
             </a>
             <a className="btn" href="#contact">
               Contact me
             </a>
+            <a className="btn" href={RESUME} download>
+              Download CV <DownloadIcon />
+            </a>
           </div>
-          <Socials className="hero-socials" />
         </div>
-        <div className="orbit" aria-hidden="false">
+        <div className="orbit still" aria-hidden="false">
           <div className="ring ring-a"></div>
-          <div className="ring ring-b"></div>
           <div className="photo">
             <Image
               src="/img/shahid.jpeg"
@@ -60,17 +42,6 @@ export default function Hero() {
               sizes="(max-width: 560px) 82vw, 400px"
               preload
             />
-          </div>
-          <div className="spin">
-            {SATELLITES.map((s) => (
-              <div key={s.a} className="sat" style={{ "--a": s.a } as CSSProperties}>
-                <div className="fix">
-                  <span className="rev" title={s.title}>
-                    {s.icon}
-                  </span>
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </div>

@@ -1,10 +1,10 @@
 import { DetailProvider } from "@/components/DetailDialog";
 import Topbar from "@/components/Topbar";
 import Hero from "@/components/Hero";
-import Ticker from "@/components/Ticker";
 import About from "@/components/About";
-import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
+import Experience from "@/components/Experience";
+import Process from "@/components/Process";
 import Skills from "@/components/Skills";
 import Services from "@/components/Services";
 import Contact from "@/components/Contact";
@@ -26,10 +26,10 @@ export default function Home() {
 
         <main id="top">
           <Hero />
-          <Ticker />
           <About />
-          <Experience />
           <Projects />
+          <Experience />
+          <Process />
           <Skills />
           <Services />
           <Contact />

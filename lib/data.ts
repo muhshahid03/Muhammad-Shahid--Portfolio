@@ -10,19 +10,20 @@ export const LINKS = {
 
 export const NAV = [
   { id: "about", label: "About" },
+  { id: "projects", label: "Case studies" },
   { id: "experience", label: "Experience" },
-  { id: "projects", label: "Projects" },
+  { id: "process", label: "Process" },
   { id: "skills", label: "Skills" },
   { id: "services", label: "Services" },
   { id: "contact", label: "Contact" },
 ] as const;
 
-export const TICKER = [
-  "Power BI", "DAX", "Power Query", "SQL", "Python", "Pandas", "NumPy",
-  "Seaborn", "Excel", "Google Sheets", "Web scraping", "ClickUp", "Data modeling",
-];
-
-export const ROLES = ["Data Analyst", "Power BI Dashboards", "SQL and Python Analysis", "E-commerce Data Management"];
+/** The one problem this site is built around. Change it here and the hero, footer and page title follow. */
+export const POSITIONING = "I fix the product data behind your online store.";
+export const POSITIONING_LONG =
+  "Wrong prices, stale stock and messy listings cost sellers sales on Amazon, eBay and Walmart. I keep catalogue data accurate, and I manage a 3M+ product catalogue today.";
+export const POSITIONING_FOOTER =
+  "E-commerce data analyst: I keep catalogue, pricing and listing data accurate across Amazon, eBay and Walmart.";
 
 /** True when any of the tags contains the filter text (case-insensitive). An empty filter matches everything. */
 export function matchesTags(tags: readonly string[], f: string): boolean {
