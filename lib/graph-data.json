@@ -1,0 +1,36 @@
+{
+  "layouts": {
+    "d": { "w": 1000, "h": 600, "r": 32, "vertical": false },
+    "m": { "w": 400, "h": 700, "r": 24, "vertical": true }
+  },
+  "nodes": [
+    { "id": "amazon",  "label": "Amazon",   "kind": "text:a",   "a": 0.00, "d": [110, 70],  "m": [40, 50] },
+    { "id": "ebay",    "label": "eBay",     "kind": "text:e",   "a": 0.02, "d": [110, 170], "m": [120, 50] },
+    { "id": "walmart", "label": "Walmart",  "kind": "text:W",   "a": 0.04, "d": [110, 270], "m": [200, 50] },
+    { "id": "shopify", "label": "Shopify",  "kind": "text:S",   "a": 0.06, "d": [110, 370], "m": [280, 50] },
+    { "id": "b2b",     "label": "B2B",      "kind": "text:B2B", "a": 0.08, "d": [110, 470], "m": [360, 50] },
+    { "id": "db",      "label": "Catalogue database", "sub": "3M+ products", "kind": "db", "a": 0.30, "d": [400, 270], "m": [200, 250] },
+    { "id": "clean",   "label": "Rules and cleaning", "sub": "SQL, Power Query", "kind": "text:SQL", "a": 0.46, "d": [610, 270], "m": [200, 380] },
+    { "id": "bi",      "label": "Power BI dashboard", "kind": "bars", "a": 0.62, "d": [860, 150], "m": [105, 510] },
+    { "id": "files",   "label": "Price and stock files", "kind": "sheet", "a": 0.66, "d": [860, 390], "m": [295, 510] },
+    { "id": "sync",    "label": "Every channel in sync", "kind": "check", "a": 0.82, "d": [610, 520], "m": [200, 640], "final": true }
+  ],
+  "edges": [
+    { "from": "amazon",  "to": "db",    "a": 0.06, "b": 0.20 },
+    { "from": "ebay",    "to": "db",    "a": 0.10, "b": 0.24 },
+    { "from": "walmart", "to": "db",    "a": 0.14, "b": 0.28 },
+    { "from": "shopify", "to": "db",    "a": 0.18, "b": 0.30 },
+    { "from": "b2b",     "to": "db",    "a": 0.22, "b": 0.32 },
+    { "from": "db",      "to": "clean", "a": 0.36, "b": 0.48 },
+    { "from": "clean",   "to": "bi",    "a": 0.52, "b": 0.64 },
+    { "from": "clean",   "to": "files", "a": 0.56, "b": 0.68 },
+    { "from": "bi",      "to": "sync",  "a": 0.70, "b": 0.82, "dashed": true },
+    { "from": "files",   "to": "sync",  "a": 0.72, "b": 0.84, "dashed": true }
+  ],
+  "captions": [
+    { "a": 0.00, "b": 0.34, "text": "Every sales channel sends its listings, prices and stock into one place." },
+    { "a": 0.34, "b": 0.50, "text": "One catalogue database holds the truth, and rules clean it." },
+    { "a": 0.50, "b": 0.70, "text": "Clean data goes out as dashboards and price files." },
+    { "a": 0.70, "b": 1.20, "text": "The same numbers reach every channel, so nothing drifts." }
+  ]
+}

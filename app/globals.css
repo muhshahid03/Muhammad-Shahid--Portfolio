@@ -1123,3 +1123,33 @@ html.immersive .hero .orbit, html.immersive .hero .hero-copy, html.immersive .he
 .story *, .story *::before, .story *::after, .flow *, .flow *::before, .flow *::after { animation: none !important; transition: none !important; }
 .flow .flow-line::after { transform: none !important; }
 .hero { background: radial-gradient(60% 55% at 82% 28%, rgba(47, 99, 240, .32), transparent 70%), radial-gradient(45% 40% at 8% 90%, rgba(242, 183, 5, .08), transparent 70%), #070d18; }
+
+/* ===== ConnectGraph: scroll-driven node graph ===== */
+/* --p (0..1) is the only thing JavaScript writes. Fixed heights mean nothing moves or shifts while it plays. */
+.connect { --p: 0; position: relative; height: 340svh; }
+.connect-stage { position: sticky; top: 0; height: 100svh; display: grid; grid-template-rows: auto 1fr; justify-items: center; padding: 96px 20px 24px; gap: 8px; }
+.connect-head { text-align: center; width: min(760px, 100%); }
+.connect-head .eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--amber); margin: 0 0 8px; }
+.connect-caps { position: relative; height: 3.4em; }
+.connect-cap { position: absolute; inset: 0; margin: 0; font-size: clamp(17px, 2.2vw, 24px); line-height: 1.35; color: var(--ink); opacity: clamp(0, min((var(--p) - var(--a)) / .03, (var(--b) - var(--p)) / .03), 1); }
+.cg { position: relative; width: min(1000px, 100%); height: 100%; min-height: 0; }
+.cg-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.cg-m { display: none; }
+@media (max-width: 760px) { .cg-d { display: none; } .cg-m { display: block; } .connect-stage { padding-top: 84px; } .connect-cap { font-size: 16px; } }
+
+.cg-rail { fill: none; stroke: color-mix(in srgb, var(--ink) 14%, transparent); stroke-width: 1.5; stroke-dasharray: 3 7; }
+.cg-edge { fill: none; stroke: var(--amber); stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: calc(1 - clamp(0, (var(--p) - var(--a)) / (var(--b) - var(--a)), 1)); opacity: clamp(0, (var(--p) - var(--a)) * 200, 1); filter: drop-shadow(0 0 4px color-mix(in srgb, var(--amber) 70%, transparent)); }
+.cg-edge.dashed { stroke: #22b573; filter: drop-shadow(0 0 4px rgba(34, 181, 115, .6)); }
+.cg-node { --k: clamp(0, (var(--p) - var(--a)) / .05, 1); opacity: var(--k); transform: scale(calc(.75 + .25 * var(--k))); transform-box: fill-box; transform-origin: center; }
+.cg-disc { fill: var(--surface); stroke: var(--amber); stroke-width: 2.5; }
+.final .cg-disc { stroke: #22b573; }
+.cg-glyph { fill: var(--ink); font-weight: 700; font-family: var(--display); }
+.cg-ico { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.cg-ico.fill { fill: var(--ink); stroke: none; }
+.final .cg-ico { stroke: #22b573; }
+.cg-label { fill: var(--ink); font-size: 15px; font-weight: 600; font-family: var(--body); }
+.cg-sub { fill: var(--muted); font-size: 12px; font-family: var(--mono); }
+.cg-m .cg-label { font-size: 13px; }
+.cg-m .cg-sub { font-size: 10.5px; }
+html.immersive .connect { min-height: 0; }
+@media (prefers-reduced-motion: reduce) { .connect { height: auto; } .connect-stage { position: static; height: auto; min-height: 80svh; } .connect-caps { height: auto; } .connect-cap { position: static; opacity: 1; margin-bottom: 8px; } .cg { height: 70svh; } }

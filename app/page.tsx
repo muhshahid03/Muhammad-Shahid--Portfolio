@@ -5,6 +5,7 @@ import About from "@/components/About";
 import Projects from "@/components/Projects";
 import Experience from "@/components/Experience";
 import Process from "@/components/Process";
+import ConnectGraph from "@/components/ConnectGraph";
 import Skills from "@/components/Skills";
 import Services from "@/components/Services";
 import Contact from "@/components/Contact";
@@ -35,6 +36,7 @@ export default function Home() {
           <Projects />
           <Experience />
           <Process />
+          <ConnectGraph />
           <Skills />
           <Services />
           <Contact />
