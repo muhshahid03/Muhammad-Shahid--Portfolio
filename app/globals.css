@@ -1226,3 +1226,39 @@ html.immersive .connect { min-height: 0; }
 .start-steps li > p:last-child { color: var(--muted); font-size: 14px; }
 .start-when { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--amber); }
 @media (max-width: 760px) { .start-steps { grid-template-columns: 1fr; } }
+
+/* ===== CubeStory: a Rubik's cube behind the whole page ===== */
+.cube-stage { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; perspective: 1500px; perspective-origin: 50% 45%; }
+.cube-place { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; will-change: transform; }
+.cube-idle, .cube-pose, .cube { transform-style: preserve-3d; }
+.cube-idle { animation: cube-idle 14s ease-in-out infinite alternate; }
+@keyframes cube-idle { from { transform: rotateY(-7deg) rotateX(2deg); } to { transform: rotateY(7deg) rotateX(-2deg); } }
+.cube { position: relative; width: 0; height: 0; }
+.cubie { position: absolute; left: calc(var(--s) / -2); top: calc(var(--s) / -2); width: var(--s); height: var(--s); transform-style: preserve-3d; }
+.face { position: absolute; inset: 0; display: block; background: #0a1020; border-radius: 9px; backface-visibility: hidden; }
+.face.lit::after { content: ""; position: absolute; inset: 9%; border-radius: 8px; background: var(--c); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), 0 0 18px -4px var(--c); }
+.cube-cap { position: absolute; left: 0; top: 135px; transform: translateX(-50%) scale(var(--inv, 1)); transform-origin: top center; margin: 0; width: max-content; max-width: 300px; text-align: center; font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--amber); background: color-mix(in srgb, var(--bg) 78%, transparent); padding: 5px 12px; border-radius: 999px; }
+.is-solved .face.lit::after { box-shadow: inset 0 0 0 1px rgba(255,255,255,.3), 0 0 26px 0 var(--c); }
+@media (prefers-reduced-motion: reduce) { .cube-idle { animation: none; } }
+@media (max-width: 859px) { .cube-cap { display: none; } }
+
+/* sections let the cube show through; cards keep their own backgrounds so text stays readable */
+html.cube-on main, html.cube-on .footer { position: relative; z-index: 1; }
+html.cube-on main > .section, html.cube-on .section.alt { background: transparent; border-color: transparent; }
+html.cube-on .cs-top { position: sticky; z-index: 10; }
+html.cube-on .cs-page { position: relative; z-index: 1; }
+.cs-block { scroll-margin-top: 76px; }
+
+/* text that sits over the cube gets a soft halo so it stays readable */
+html.cube-on main :is(h1, h2, h3, h4, p, li, label, small, strong) { text-shadow: 0 0 10px var(--bg), 0 0 3px var(--bg); }
+html.cube-on :is(.cs-card, .svc, .skill, .tile, .card, .cform, .story-win, .job, .cta-band) :is(h1, h2, h3, h4, p, li, label, small, strong, span) { text-shadow: none; }
+
+/* hero: copy on the left, the cube owns the right side */
+.who { display: flex; align-items: center; gap: 12px; }
+.who img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--amber); }
+@media (min-width: 860px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } .hero-copy { max-width: min(640px, 52%); } }
+html.cube-on .hero { background: none; }
+html.cube-on .manifesto, html.cube-on .lineage, html.cube-on .connect { background: transparent; }
+.start-steps li, .trace li, .ba, .io span:not(.arrow) { background: var(--surface); }
+html.cube-on .start-steps li :is(h4, p, span), html.cube-on .trace li, html.cube-on .ask-btns button { text-shadow: none; }
+.ask-btns button { background: var(--surface); }

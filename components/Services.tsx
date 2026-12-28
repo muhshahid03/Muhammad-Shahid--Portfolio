@@ -1,4 +1,3 @@
-import { RESUME } from "@/lib/data";
 import { GapChip } from "./Gap";
 import Chapter from "./Chapter";
 
@@ -114,9 +113,6 @@ export default function Services() {
           <div className="cta-row">
             <a className="btn primary" href="#contact">
               Get in touch
-            </a>
-            <a className="btn" href={RESUME} download>
-              Download CV
             </a>
           </div>
         </div>

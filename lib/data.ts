@@ -1,5 +1,4 @@
 export const EMAIL = "muhshahid03@gmail.com";
-export const RESUME = "/Muhammad-Shahid-Zafar-Resume.pdf";
 
 export const LINKS = {
   github: "https://github.com/muhshahid03",

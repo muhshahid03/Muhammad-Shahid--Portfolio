@@ -2,7 +2,7 @@
 
 import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { sendContact, type ContactState } from "@/app/actions/contact";
-import { EMAIL, LINKS, RESUME } from "@/lib/data";
+import { EMAIL, LINKS } from "@/lib/data";
 import { FileIcon, MailIcon, PinIcon, WhatsAppIcon } from "./icons";
 import Chapter from "./Chapter";
 
@@ -49,7 +49,7 @@ function LinkRow({
   const extra = { ...(external ? ext : {}), ...(download ? { download: true } : {}) };
   return (
     <li>
-      <a className="bubble" href={href} aria-label={label === "Resume" ? "Download CV" : label} {...extra}>
+      <a className="bubble" href={href} aria-label={label} {...extra}>
         {icon}
       </a>
       <div>
@@ -174,7 +174,6 @@ export default function Contact() {
                 <span>Islamabad, Pakistan</span>
               </div>
             </li>
-            <LinkRow href={RESUME} label="Resume" sub="Download my CV (PDF)" icon={<FileIcon />} download />
           </ul>
         </div>
       </div>

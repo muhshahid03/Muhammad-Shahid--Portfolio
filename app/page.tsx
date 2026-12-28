@@ -16,8 +16,24 @@ import Manifesto from "@/components/Manifesto";
 import Lineage from "@/components/Lineage";
 import AskGraph from "@/components/AskGraph";
 import Architecture from "@/components/Architecture";
+import CubeStory from "@/components/CubeStory";
 import Bridge from "@/components/Bridge";
 import StoryThread from "@/components/StoryThread";
+
+const NODES = [
+  { id: "top", caption: "Out of order: prices, stock and listings that do not match" },
+  { id: "manifesto", caption: "One wrong row puts a whole sale out of place" },
+  { id: "connect", caption: "First, see where every product lives" },
+  { id: "lineage", caption: "Then trace a wrong value back to its row" },
+  { id: "process", caption: "The 5C method: a fixed order that solves it" },
+  { id: "ask", caption: "Ask a question, follow the path" },
+  { id: "structure", caption: "Four ideas hold the catalogue together" },
+  { id: "projects", caption: "Proof: one move at a time" },
+  { id: "about", caption: "The person making the moves" },
+  { id: "services", caption: "Pick the layer you want fixed" },
+  { id: "skills", caption: "The tools behind every move" },
+  { id: "contact", caption: "Solved: every channel in sync" },
+];
 
 export default function Home() {
   return (
@@ -28,6 +44,7 @@ export default function Home() {
       <div className="progress" aria-hidden="true"></div>
       <Immersive />
       <StoryThread />
+      <CubeStory nodes={NODES} />
 
       <DetailProvider>
         <Topbar />
