@@ -1,4 +1,3 @@
-import Chapter from "./Chapter";
 
 const CARDS = [
   { k: "Product", t: "One record per product. Price, quantity, title and listing fields live on that record, so there is one version of the truth." },
@@ -12,9 +11,8 @@ export default function Architecture() {
     <section id="structure" className="section alt">
       <div className="wrap">
         <div className="section-head">
-          <Chapter n={7} />
           <h2>
-            <span className="num">07</span>How I organise a catalogue
+            How I organise a catalogue
           </h2>
           <p>Four ideas hold every catalogue I work on together.</p>
         </div>

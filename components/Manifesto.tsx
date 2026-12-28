@@ -1,28 +1,19 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import Words from "./Words";
 import { useScrollVar } from "./useScrollVar";
-
-const LINES = [
-  "Every sale starts as a row in a spreadsheet.",
-  "When the row is wrong, the sale is wrong.",
-  "A price that drifted. A count that went stale. A listing with no title.",
-  "I make the rows right, and I keep them right.",
-];
 
 export default function Manifesto() {
   const ref = useScrollVar<HTMLElement>();
   return (
-    <section id="manifesto" className="manifesto" ref={ref} aria-label="What I believe">
-      <div className="mf-stage">
-        <p className="chapter">Chapter 2 &middot; The belief</p>
-        <div className="mf-lines">
-          {LINES.map((t, i) => (
-            <p key={t} className="mf-line" style={{ "--a": (i * 0.2).toFixed(2) } as CSSProperties}>
-              {t}
-            </p>
-          ))}
-        </div>
+    <section id="manifesto" className="manifesto track" ref={ref} aria-label="What I do">
+      <div className="sticky mf-wrap">
+        <p className="mf-text">
+          <Words
+            text="I fix the product data behind online stores: wrong prices, stale stock and broken listings. Every number I deliver traces back to its source."
+            red={["traces back to its source"]}
+          />
+        </p>
       </div>
     </section>
   );

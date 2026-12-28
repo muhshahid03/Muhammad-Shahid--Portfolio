@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { CASES } from "@/lib/cases";
-import Chapter from "./Chapter";
 
 export default function Projects() {
   const [i, setI] = useState(0);
@@ -13,9 +12,8 @@ export default function Projects() {
     <section id="projects" className="section alt">
       <div className="wrap">
         <div className="section-head">
-          <Chapter n={8} />
           <h2>
-            <span className="num">08</span>The proof: three projects
+            The proof: three projects
           </h2>
           <p>Pick a project. Each shows the before, the after, and how one number traces back to its source.</p>
         </div>

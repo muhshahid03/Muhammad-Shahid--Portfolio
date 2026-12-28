@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Chapter from "./Chapter";
 
 interface N {
   id: string;
@@ -98,9 +97,8 @@ export default function AskGraph() {
     <section id="ask" className="section">
       <div className="wrap">
         <div className="section-head">
-          <Chapter n={6} />
           <h2>
-            <span className="num">06</span>Ask your catalogue a question
+            Ask your catalogue a question
           </h2>
           <p>Pick a question. The answer walks the same path through the data that I would walk to fix it.</p>
         </div>
@@ -133,6 +131,11 @@ export default function AskGraph() {
               ))}
             </div>
           </div>
+          <a className="orb-btn small" href="#contact">
+            Ask your
+            <br />
+            own numbers
+          </a>
           <div className="win ask-graph">
             <div className="win-bar">
               <i />

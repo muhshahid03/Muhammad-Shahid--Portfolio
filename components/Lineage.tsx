@@ -3,49 +3,66 @@
 import type { CSSProperties } from "react";
 import { useScrollVar } from "./useScrollVar";
 
-/** One price, traced down to the row it came from. Sample values: arithmetic checks out (14.20 x 1.76 = 24.99). */
+/** One price, traced down to the row it came from. Sample values: 14.20 x 1.76 = 24.99. */
 const LEVELS = [
-  { tag: "Listing", name: "Amazon listing, SKU PS-10482", detail: "Price shown to shoppers: $24.99" },
-  { tag: "Rule", name: "Pricing rule", detail: "Vendor cost $14.20 x markup 1.76 = $24.99" },
-  { tag: "Check", name: "Competitor check", detail: "Lowest competitor $25.49, so the price stays under it" },
-  { tag: "Cost", name: "Vendor cost", detail: "Taken from the vendor price list, updated 2 days ago" },
-  { tag: "Source", name: "Source row", detail: "vendor_prices.csv, row 18,204" },
+  { tag: "Listing", name: "Amazon listing", sub: "SKU PS-10482", big: "$24.99", k: "Price shown to shoppers", head: "Every price has a source.", text: "Start at the number a shopper sees on Amazon. Nothing on this page is a dead end." },
+  { tag: "Rule", name: "Pricing rule", sub: "Markup 1.76", big: "$14.20 x 1.76", k: "Vendor cost times markup", head: "Different channels. Same rule.", text: "The same markup rule feeds Amazon, eBay and Walmart, so one change reaches every channel." },
+  { tag: "Check", name: "Competitor check", sub: "Lowest $25.49", big: "$25.49", k: "Lowest competitor price", head: "Priced against the market.", text: "Each price is compared with competitors, so it stays under the market without selling at a loss." },
+  { tag: "Cost", name: "Vendor cost", sub: "Updated 2 days ago", big: "$14.20", k: "Cost from the vendor list", head: "Costs stay current.", text: "Vendor costs are refreshed from each price list, so a price is never built on old data." },
+  { tag: "Source", name: "Source row", sub: "vendor_prices.csv", big: "Row 18,204", k: "Imported as it was received", head: "Every number leads back to the original record.", text: "Open the exact row in the vendor file. Nothing is rounded, merged or changed on the way." },
 ];
 
 export default function Lineage() {
   const ref = useScrollVar<HTMLElement>();
+  const n = LEVELS.length;
+  const win = (i: number) => ({ "--a": (0.3 + (i / n) * 0.62).toFixed(3), "--b": i === n - 1 ? "2" : (0.3 + ((i + 1) / n) * 0.62).toFixed(3) }) as CSSProperties;
   return (
-    <section id="lineage" className="lineage" ref={ref} aria-label="Every price has a source row">
-      <div className="ln-stage">
-        <div className="ln-copy">
-          <p className="chapter">Chapter 4 &middot; The address</p>
-          <h2>Every price has a source row.</h2>
-          <p>
-            When a number looks wrong, the fix starts with finding where it came from. Follow one price from the shopper
-            down to the file.
-          </p>
-          <p className="ln-note">Illustrative example, not real client data.</p>
-        </div>
-        <div className="win ln-win" role="img" aria-label="A price traced through five levels to its source row">
-          <div className="win-bar">
-            <i />
-            <i />
-            <i />
-            <span>trace / price / PS-10482</span>
+    <section id="lineage" className="lineage track" ref={ref} aria-label="Every price has an address">
+      <div className="sticky">
+        <h2 className="big-h">
+          Every price
+          <br />
+          has an address.
+        </h2>
+        <div className="ln-tilt">
+          <div className="win ln-win" role="img" aria-label="A price traced through five levels to its source row">
+            <div className="win-bar">
+              <span>Catalogue / Amazon / PS-10482</span>
+              <span>illustrative example</span>
+            </div>
+            <div className="ln-grid">
+              <ol className="ln-list">
+                {LEVELS.map((l, i) => (
+                  <li key={l.tag} className="ln-row" style={win(i)}>
+                    <span className="ln-i">{i + 1}</span>
+                    <span>
+                      <b>{l.name}</b>
+                      <small>{l.sub}</small>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              <div className="ln-detail">
+                {LEVELS.map((l, i) => (
+                  <div key={l.tag} className="ln-val" style={win(i)}>
+                    <small>{l.k}</small>
+                    <strong>{l.big}</strong>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
-          <ol className="ln-list">
-            {LEVELS.map((l, i) => (
-              <li key={l.tag} className="ln-row" style={{ "--a": (0.08 + i * 0.17).toFixed(2) } as CSSProperties}>
-                <span className="ln-dot">{i + 1}</span>
-                <span className="ln-line" aria-hidden="true" />
-                <div>
-                  <p className="ln-tag">{l.tag}</p>
-                  <p className="ln-name">{l.name}</p>
-                  <p className="ln-detail">{l.detail}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+        </div>
+        <div className="ln-steps">
+          {LEVELS.map((l, i) => (
+            <div key={l.tag} className="ln-step" style={win(i)}>
+              <p className="ln-n">
+                {i + 1} / {n}
+              </p>
+              <h3>{l.head}</h3>
+              <p>{l.text}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

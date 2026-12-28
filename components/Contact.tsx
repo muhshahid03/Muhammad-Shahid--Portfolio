@@ -4,7 +4,6 @@ import { startTransition, useActionState, useEffect, useRef, useState, type Form
 import { sendContact, type ContactState } from "@/app/actions/contact";
 import { EMAIL, LINKS } from "@/lib/data";
 import { FileIcon, MailIcon, PinIcon, WhatsAppIcon } from "./icons";
-import Chapter from "./Chapter";
 
 /** Copy button in the contact list. */
 function CopyButton({ text }: { text: string }) {
@@ -96,9 +95,8 @@ export default function Contact() {
     <section id="contact" className="section">
       <div className="wrap">
         <div className="section-head">
-          <Chapter n={12} />
           <h2>
-            <span className="num">12</span>Contact: your move
+            Contact: your move
           </h2>
           <p>Two fields, one click. I reply by email, usually within a day.</p>
         </div>
