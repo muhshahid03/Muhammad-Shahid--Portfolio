@@ -1268,8 +1268,8 @@ html.cube-on .start-steps li :is(h4, p, span), html.cube-on .trace li, html.cube
    This block comes last on purpose: it replaces the earlier dark look.
    ===================================================================================================== */
 :root:root:root, :root[data-theme="dark"]:root, :root[data-theme="light"]:root {
-  --bg: #e6e4df; --surface: #eeece7; --ink: #1f1b18; --muted: #6f6a63; --line: #cdc9c1;
-  --accent: #ee3300; --accent-ink: #fff; --amber: #ee3300; --red: #ee3300;
+  --bg: #e8edf3; --surface: #f1f4f8; --ink: #0e1a2b; --muted: #5b6b7f; --line: #c6d0dc;
+  --accent: #1f4fd8; --accent-ink: #fff; --amber: #1f4fd8; --red: #1f4fd8;
   --display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
   color-scheme: light;
 }
@@ -1349,8 +1349,8 @@ a { color: var(--red); }
 /* manifesto */
 .mf-wrap { display: grid; place-items: center; padding: 0 7vw; }
 .mf-text { margin: 0; max-width: 17em; font-family: var(--display); font-weight: 500; font-size: clamp(28px, 4.6vw, 66px); line-height: 1.1; }
-.mf-text .wd { --q: clamp(0, (var(--p) * 1.55 - var(--w)) / .1, 1); color: color-mix(in srgb, var(--ink) calc(var(--q) * 100%), #aaa59d); }
-.mf-text .wd.red { color: color-mix(in srgb, var(--red) calc(var(--q) * 100%), #aaa59d); }
+.mf-text .wd { --q: clamp(0, (var(--p) * 1.55 - var(--w)) / .1, 1); color: color-mix(in srgb, var(--ink) calc(var(--q) * 100%), #9aa7b8); }
+.mf-text .wd.red { color: color-mix(in srgb, var(--red) calc(var(--q) * 100%), #9aa7b8); }
 
 /* map */
 .map-l, .map-r { position: absolute; top: 11svh; margin: 0; font-size: 14px; line-height: 1.4; width: min(260px, 36vw); opacity: clamp(0, var(--p) * 10, 1); }
@@ -1361,7 +1361,7 @@ a { color: var(--red); }
 /* lineage */
 .big-h { position: absolute; left: 6vw; top: 13svh; margin: 0; font-size: clamp(32px, 5.2vw, 78px); line-height: 1; }
 .ln-tilt { --k: clamp(0, var(--p) / .26, 1); position: absolute; left: 6vw; top: 36svh; width: 58vw; height: 54svh; transform-origin: 50% 70%; transform: perspective(1500px) rotateX(calc((1 - var(--k)) * 64deg)) rotateZ(calc((1 - var(--k)) * -22deg)) translateY(calc((1 - var(--k)) * 14svh)); opacity: clamp(0, var(--p) * 14, 1); }
-.win { background: #eceae5; border: 1px solid var(--line); border-radius: 0; overflow: hidden; }
+.win { background: #eef2f7; border: 1px solid var(--line); border-radius: 0; overflow: hidden; }
 .win-bar { display: flex; justify-content: space-between; gap: 6px; padding: 8px 14px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 10px; letter-spacing: .06em; color: var(--muted); }
 .win-bar i { display: none; }
 .ln-win { height: 100%; }

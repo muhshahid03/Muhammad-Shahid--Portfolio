@@ -10,7 +10,7 @@ import * as THREE from "three";
  * with satellites that fly in). Only scenes that are on screen are drawn.
  */
 
-const RED = 0xee3300;
+const RED = 0x1f4fd8;
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = (t: number) => t * t * (3 - 2 * t);
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -28,7 +28,7 @@ function rng(seed: number) {
 const BOX = new THREE.BoxGeometry(1, 1, 1);
 const tint = (m: THREE.InstancedMesh, r: () => number) => {
   const c = new THREE.Color();
-  for (let i = 0; i < m.count; i++) m.setColorAt(i, c.setRGB(0.86 + r() * 0.1, 0.83 + r() * 0.1, 0.78 + r() * 0.1));
+  for (let i = 0; i < m.count; i++) m.setColorAt(i, c.setRGB(0.8 + r() * 0.08, 0.87 + r() * 0.08, 0.96 + r() * 0.04));
   if (m.instanceColor) m.instanceColor.needsUpdate = true;
 };
 const mat = () => new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true });
