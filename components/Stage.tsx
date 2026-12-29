@@ -267,7 +267,7 @@ function mapScene(el: HTMLElement): Scene {
     update(p, rect, c, wx, wy) {
       const k = clamp(rect.width / 1000, 0.5, 1.3);
       const ox = wx(Number(el.dataset.ox) || 0.5);
-      const oy = wy(0.15);
+      const oy = wy(rect.width < 600 ? 0.3 : 0.15);
       dot.position.set(ox, oy, 0);
       dot.scale.setScalar(7 * k);
       let bi = 0;

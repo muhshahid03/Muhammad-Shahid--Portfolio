@@ -1478,3 +1478,23 @@ a { color: var(--red); }
 /* the map's start dot now sits under the paragraph dot (right side), so both captions stack on the left */
 .map-r { right: auto; left: 6vw; top: calc(18svh + 3em); }
 @media (max-width: 760px) { .map-r { left: 5vw; right: auto; top: calc(18svh + 6.4em); } }
+
+/* ===== Mobile polish ===== */
+@media (max-width: 760px) {
+  /* shorter scroll runs so the page does not drag on a phone */
+  .hero.track { height: 130svh; }
+  .manifesto.track { height: 170svh; }
+  .mapsec.track { height: 220svh; }
+  .lineage.track { height: 380svh; }
+  .systems.track { height: 300svh; }
+  .bridge { height: 5svh; }
+  /* hero: the two small labels collided, and the intro text ran off the bottom */
+  .hero-in, .hero-out { display: none; }
+  .hero-side { top: auto; bottom: calc(10svh + 64px); font-size: 12.5px; }
+  .hero-h { padding: 10svh 5vw 36svh; }
+  /* map: captions stacked on the left, narrower so lines do not cross them */
+  .map-l, .map-r { width: 78vw; font-size: 13px; left: 5vw; right: auto; top: 12svh; }
+  .map-r { top: calc(12svh + 5.2em); }
+  /* the back-to-top button was covering content */
+  .to-top { width: 40px; height: 40px; right: 12px; bottom: 12px; font-size: 17px; }
+}
