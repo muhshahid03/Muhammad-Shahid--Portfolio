@@ -66,107 +66,100 @@ interface Scene {
 const dummy = new THREE.Object3D();
 const iso = { x: 0.62, y: -0.78 };
 
-/* ---------- hero: a swarm that flies together into a Rubik's cube, twists, then scatters on scroll ---------- */
-const AXES = [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1)];
-/** Four turns and then the same four undone, so the cube returns to solved every eight turns and never drifts. */
-const MOVES: [number, number, number][] = [
-  [1, 1, 1],
-  [0, 1, -1],
-  [2, -1, 1],
-  [1, -1, -1],
-];
-const SEQ = [...MOVES, ...[...MOVES].reverse().map(([ax, l, d]) => [ax, l, -d] as [number, number, number])];
-const RUBIK_START = 0.5; // seconds after load when the cubes start to fly in
-const RUBIK_FLY = 2.2; // how long one cube takes to arrive
-const RUBIK_TWIST_AT = 4.6; // seconds after load when the first turn happens
+/* ---------- hero: a swarm that keeps condensing and releasing, and three voxel figures that keep rebuilding from it ---------- */
+const FW = 12; // cells across
+const FH = 9; // cells down
+const FL = 3; // levels deep
+const FSLOTS = FW * FH * FL;
 
 function heroScene(el: HTMLElement): Scene {
   const r = rng(7);
-  const N = 260;
+  const N = 420;
   const cloud = new THREE.InstancedMesh(BOX, mat(), N);
   cloud.frustumCulled = false;
   tint(cloud, r);
   const base = Array.from({ length: N }, () => ({
-    x: Math.pow(r(), 1.7) * 0.44,
-    y: r(),
+    x: Math.pow(r(), 1.5) * 0.34,
+    y: 0.06 + r() * 0.9,
     z: (r() - 0.5) * 160,
-    s: 5 + r() * 11,
+    s: 4 + r() * 9,
     rx: r() * 6,
     ry: r() * 6,
-    sp: 0.1 + r() * 0.4,
+    sp: 0.15 + r() * 0.6,
     dx: (r() - 0.3) * 1.2,
     dy: (r() - 0.6) * 1.2,
     ph: r() * 6.28,
   }));
   const pairs: [number, number][] = [];
-  for (let k = 0; k < 1400 && pairs.length < 50; k++) {
+  for (let k = 0; k < 2500 && pairs.length < 70; k++) {
     const a = Math.floor(r() * N);
     const b = Math.floor(r() * N);
-    if (a !== b && Math.hypot(base[a].x - base[b].x, (base[a].y - base[b].y) * 0.6) < 0.06) pairs.push([a, b]);
+    if (a !== b && Math.hypot(base[a].x - base[b].x, (base[a].y - base[b].y) * 0.6) < 0.05) pairs.push([a, b]);
   }
   const lineGeo = new THREE.BufferGeometry();
   const lp = new Float32Array(pairs.length * 6);
   lineGeo.setAttribute("position", new THREE.BufferAttribute(lp, 3));
-  const lineMat = new THREE.LineBasicMaterial({ color: RED, transparent: true, opacity: 0.8 });
+  const lineMat = new THREE.LineBasicMaterial({ color: RED, transparent: true, opacity: 0.7 });
   const lines = new THREE.LineSegments(lineGeo, lineMat);
   lines.frustumCulled = false;
 
-  // the Rubik's cube: 27 cubelets
-  const grid: THREE.Vector3[] = [];
-  for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) grid.push(new THREE.Vector3(x, y, z));
-  const cube = new THREE.InstancedMesh(BOX, mat(), 27);
-  cube.frustumCulled = false;
-  const col = new THREE.Color();
-  grid.forEach((g, i) => {
-    const corner = Math.abs(g.x) + Math.abs(g.y) + Math.abs(g.z) === 3;
-    const edge = Math.abs(g.x) + Math.abs(g.y) + Math.abs(g.z) === 2;
-    cube.setColorAt(i, corner ? col.setRGB(0.5, 0.64, 0.96) : edge ? col.setRGB(0.74, 0.82, 0.98) : col.setRGB(0.9, 0.94, 1));
+  // three figures, each a block of FW x FH x FL unit cubes whose presence follows a slowly moving pattern
+  const figs = [0, 1, 2].map((f) => {
+    const m = new THREE.InstancedMesh(BOX, mat(), FSLOTS);
+    m.frustumCulled = false;
+    const col = new THREE.Color();
+    for (let i = 0; i < FSLOTS; i++) m.setColorAt(i, r() < 0.3 ? col.setRGB(0.6, 0.67, 0.8) : col.setRGB(0.95 + r() * 0.04, 0.97, 1));
+    if (m.instanceColor) m.instanceColor.needsUpdate = true;
+    const state = new Float32Array(FSLOTS);
+    const jit = Array.from({ length: FSLOTS }, () => ({ x: (r() - 0.5) * 90, y: (r() - 0.5) * 120, rx: r() * 7, ry: r() * 7, d: r() * 0.9 }));
+    const g = new THREE.Group();
+    g.add(m);
+    return { f, m, state, jit, g, ph: [r() * 6.28, r() * 6.28, r() * 6.28, r() * 6.28], mat: m.material as THREE.Material };
   });
-  if (cube.instanceColor) cube.instanceColor.needsUpdate = true;
-  const from = grid.map(() => new THREE.Vector3((r() - 0.5) * 2200, (r() - 0.5) * 1400, (r() - 0.5) * 500));
-  const fromQ = grid.map(() => new THREE.Quaternion().setFromEuler(new THREE.Euler(r() * 6, r() * 6, r() * 6)));
-  const delay = grid.map(() => r() * 1.3);
-  // neighbours: each pair of cubelets one step apart is joined by a line while the cube is being built
-  const nb: [number, number][] = [];
-  grid.forEach((g, i) => grid.forEach((h, j) => j > i && g.distanceToSquared(h) === 1 && nb.push([i, j])));
-  const cGeo = new THREE.BufferGeometry();
-  const cp = new Float32Array(nb.length * 6);
-  cGeo.setAttribute("position", new THREE.BufferAttribute(cp, 3));
-  const cMat = new THREE.LineBasicMaterial({ color: RED, transparent: true, opacity: 1 });
-  const cLines = new THREE.LineSegments(cGeo, cMat);
-  cLines.frustumCulled = false;
-  const rig = new THREE.Group();
-  rig.add(cube, cLines);
-
   const group = new THREE.Group();
-  group.add(cloud, lines, rig);
+  group.add(cloud, lines);
+  figs.forEach((fg) => group.add(fg.g));
   const pos = new Float32Array(N * 3);
-  const P = grid.map(() => new THREE.Vector3());
-  const Q = grid.map(() => new THREE.Quaternion());
-  const tp = new THREE.Vector3();
-  const tq = new THREE.Quaternion();
-  const turn = new THREE.Quaternion();
+  let last = 0;
 
   return {
     el,
     track: (el.closest(".track") as HTMLElement) ?? el,
     group,
     update(p, rect, c, wx, wy) {
+      const dt = clamp(c.t - last, 0, 0.05);
+      last = c.t;
       const k = rect.width / 1000;
       const sc = Math.min(1.25, Math.max(0.55, k));
       const q = ease(clamp(p / 0.85));
+      const narrow = rect.width < 700;
+
+      // the swarm: every few seconds it pulls into a tight knot, then lets go
+      const cx = wx(narrow ? 0.14 : 0.16);
+      const cy = wy(0.52);
+      const knot = c.still ? 0 : Math.pow(0.5 + 0.5 * Math.sin(c.t * 0.55 - 1.3), 2.6);
+      const pull = knot * 0.86;
+      const ang = knot * 2.4;
+      const ca = Math.cos(ang);
+      const sa = Math.sin(ang);
       for (let i = 0; i < N; i++) {
         const b = base[i];
-        const drift = c.still ? 0 : Math.sin(c.t * 0.5 + b.ph) * 6;
-        const x = wx(b.x) + b.dx * q * 900 * sc + drift;
-        const y = wy(b.y) - b.dy * q * 500 * sc + drift * 0.6;
-        const z = b.z + q * 300;
+        const drift = c.still ? 0 : Math.sin(c.t * 0.5 + b.ph) * 8;
+        let x = wx(b.x) + b.dx * q * 900 * sc + drift;
+        let y = wy(b.y) - b.dy * q * 500 * sc + drift * 0.6;
+        const ddx = x - cx;
+        const ddy = y - cy;
+        const tx = cx + (ddx * ca - ddy * sa) * 0.2;
+        const ty = cy + (ddx * sa + ddy * ca) * 0.2;
+        x += (tx - x) * pull * (1 - q);
+        y += (ty - y) * pull * (1 - q);
+        const z = b.z * (1 - knot * 0.7) + q * 300;
         pos[i * 3] = x;
         pos[i * 3 + 1] = y;
         pos[i * 3 + 2] = z;
         dummy.position.set(x, y, z);
         dummy.rotation.set(b.rx + (c.still ? 0 : c.t * b.sp) + q * 3, b.ry + (c.still ? 0 : c.t * b.sp * 0.7) + q * 4, 0);
-        dummy.scale.setScalar(b.s * sc * (1 - q * 0.35));
+        dummy.scale.setScalar(b.s * sc * (1 - q * 0.35) * (1 - knot * 0.25));
         dummy.updateMatrix();
         cloud.setMatrixAt(i, dummy.matrix);
       }
@@ -176,54 +169,59 @@ function heroScene(el: HTMLElement): Scene {
         lp.set([pos[a * 3], pos[a * 3 + 1], pos[a * 3 + 2], pos[b * 3], pos[b * 3 + 1], pos[b * 3 + 2]], i * 6);
       });
       lineGeo.attributes.position.needsUpdate = true;
-      lineMat.opacity = 0.85 * (1 - q * 1.6 > 0 ? 1 - q * 1.6 : 0);
+      lineMat.opacity = 0.7 * clamp(1 - q * 1.6) * (1 - knot * 0.5);
 
-      // --- Rubik's cube ---
-      const u = 44 * sc;
-      const tt = c.still ? 99 : c.t;
-      rig.position.set(wx(rect.width < 700 ? 0.66 : 0.7), wy(rect.width < 700 ? 0.5 : 0.55), 0);
-      rig.rotation.set(iso.x, iso.y + (c.still ? 0 : Math.sin(c.t * 0.35) * 0.18) + q * 2.2, 0);
-      // 1) where each cubelet is when the cube is solved-and-turning
-      const k8 = tt >= RUBIK_TWIST_AT ? Math.floor((tt - RUBIK_TWIST_AT) / 1.6) : -1;
-      const ph = k8 >= 0 ? ease(clamp(((tt - RUBIK_TWIST_AT) % 1.6) / 0.9)) : 0;
-      grid.forEach((g, i) => {
-        P[i].copy(g);
-        Q[i].identity();
-      });
-      const rot = (i: number, ax: number, ang: number) => {
-        turn.setFromAxisAngle(AXES[ax], ang);
-        P[i].applyQuaternion(turn);
-        Q[i].premultiply(turn);
-      };
-      if (k8 >= 0) {
-        const m = k8 % SEQ.length;
-        for (let j = 0; j <= m; j++) {
-          const [ax, layer, dir] = SEQ[j];
-          const ang = (j === m ? ph : 1) * dir * (Math.PI / 2);
-          for (let i = 0; i < 27; i++) if (Math.round(P[i].getComponent(ax)) === layer) rot(i, ax, ang);
+      // the figures
+      const u = 12 * Math.min(1.3, Math.max(0.55, rect.width / 1100));
+      const xs = narrow ? [0.36, 0.78, 2] : [0.4, 0.62, 0.86];
+      const T = c.still ? 6 : c.t;
+      figs.forEach((fg, fi) => {
+        if (xs[fi] > 1) {
+          fg.g.visible = false;
+          return;
         }
-      }
-      // 2) blend from the scattered start to that place, with each cubelet on its own delay
-      let settled = 1;
-      for (let i = 0; i < 27; i++) {
-        const a = ease(clamp((tt - RUBIK_START - delay[i]) / RUBIK_FLY));
-        settled = Math.min(settled, a);
-        tp.copy(P[i]).multiplyScalar(u);
-        tp.lerpVectors(from[i], tp, a);
-        tq.slerpQuaternions(fromQ[i], Q[i], a);
-        dummy.position.copy(tp).addScaledVector(tp, q * 1.6);
-        dummy.quaternion.copy(tq);
-        dummy.scale.setScalar(u * 0.93 * (1 - q * 0.5));
-        dummy.updateMatrix();
-        cube.setMatrixAt(i, dummy.matrix);
-        P[i].copy(tp);
-      }
-      cube.instanceMatrix.needsUpdate = true;
-      (cube.material as THREE.Material).opacity = clamp(1 - q * 1.3);
-      // 3) connection lines: visible while the cubes are still finding each other, gone once the cube is built
-      nb.forEach(([i, j], n) => cp.set([P[i].x, P[i].y, P[i].z, P[j].x, P[j].y, P[j].z], n * 6));
-      cGeo.attributes.position.needsUpdate = true;
-      cMat.opacity = clamp(1 - (settled - 0.55) / 0.4) * clamp(1 - q * 2);
+        const sway = c.still ? 0 : Math.sin(c.t * 0.22 + fi * 2) * 0.025;
+        const gx = wx(xs[fi] + sway);
+        const gy = wy(0.5) + q * (260 + fi * 60);
+        fg.g.position.set(gx, gy, 0);
+        fg.g.rotation.set(0.24, -0.2 + (c.still ? 0 : Math.sin(c.t * 0.3 + fi) * 0.06), 0);
+        const ox = cx - gx;
+        const oy = cy - gy;
+        const build = ease(clamp((T - 0.7 - fi * 0.25) / 0.8));
+        let idx = 0;
+        for (let z = 0; z < FL; z++) {
+          for (let yy = 0; yy < FH; yy++) {
+            for (let xx = 0; xx < FW; xx++, idx++) {
+              // blocky pattern that drifts slowly, so shapes keep changing
+              const bx = Math.floor(xx / 2);
+              const by = Math.floor(yy / 2);
+              const n =
+                Math.sin(bx * 0.95 + fg.ph[0] + T * 0.31) +
+                Math.sin(by * 1.25 + fg.ph[1] - T * 0.23) +
+                Math.sin((bx + by) * 0.7 + fg.ph[2] + T * 0.17) +
+                Math.sin(bx * 1.9 - by * 1.3 + fg.ph[3] - T * 0.37) * 0.5;
+              const v = (n + 3.5) / 7;
+              const h = v > 0.4 ? Math.min(FL, 1 + Math.floor((v - 0.4) / 0.13)) : 0;
+              const want = z < h && build > 0 ? 1 : 0;
+              const jt = fg.jit[idx];
+              const sp = (1.6 + jt.d) * dt;
+              fg.state[idx] += (want - fg.state[idx]) * Math.min(1, sp);
+              const a = ease(clamp(fg.state[idx]));
+              const gxl = (xx - FW / 2 + 0.5) * u;
+              const gyl = -(yy - FH / 2 + 0.5) * u;
+              const gzl = z * u;
+              const e = 1 - a;
+              dummy.position.set(gxl + (ox + jt.x - gxl) * e, gyl + (oy + jt.y - gyl) * e, gzl * a);
+              dummy.rotation.set(jt.rx * e, jt.ry * e, 0);
+              dummy.scale.setScalar(u * 0.9 * Math.min(1, a * 3) + 0.001);
+              dummy.updateMatrix();
+              fg.m.setMatrixAt(idx, dummy.matrix);
+            }
+          }
+        }
+        fg.m.instanceMatrix.needsUpdate = true;
+        fg.mat.opacity = clamp(1 - q * 1.2);
+      });
     },
   };
 }

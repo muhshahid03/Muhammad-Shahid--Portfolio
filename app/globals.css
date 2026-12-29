@@ -1455,3 +1455,8 @@ a { color: var(--red); }
 .hero-side .who img { width: 52px; height: 52px; border: 2px solid var(--red); }
 .hero-side .who { font-size: 12px; color: var(--ink); gap: 12px; }
 .about2 { align-items: start !important; }
+/* the dot after the headline pulses, like a signal */
+.hero-dot { position: relative; }
+.hero-dot::after { content: ""; position: absolute; inset: -.07em; border-radius: 50%; border: 2px solid var(--red); opacity: 0; animation: dot-ping 2.4s ease-out 2.2s infinite; }
+@keyframes dot-ping { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(2.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hero-dot::after { animation: none; } }
