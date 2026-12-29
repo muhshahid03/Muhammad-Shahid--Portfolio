@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { CheckIcon } from "./icons";
 
 const CHECKS = [
@@ -46,6 +47,14 @@ export default function About() {
               ))}
             </ul>
           </div>
+          <div className="about-right">
+          <figure className="about-photo">
+            <Image src="/img/shahid.jpeg" alt="Muhammad Shahid Zafar, e-commerce data analyst" width={640} height={640} sizes="(max-width: 860px) 80vw, 380px" />
+            <figcaption>
+              <b>Muhammad Shahid Zafar</b>
+              <span>E-commerce data analyst, Islamabad</span>
+            </figcaption>
+          </figure>
           <div className="tiles">
             {TILES.map((t) => (
               <div key={t.label} className="tile">
@@ -53,6 +62,7 @@ export default function About() {
                 <span>{t.label}</span>
               </div>
             ))}
+          </div>
           </div>
         </div>
       </div>

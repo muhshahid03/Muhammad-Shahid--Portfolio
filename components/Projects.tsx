@@ -13,7 +13,7 @@ export default function Projects() {
       <div className="wrap">
         <div className="section-head">
           <h2>
-            The proof: three projects
+            The proof
           </h2>
           <p>Pick a project. Each shows the before, the after, and how one number traces back to its source.</p>
         </div>
