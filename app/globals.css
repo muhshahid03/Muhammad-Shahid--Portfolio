@@ -1353,7 +1353,7 @@ a { color: var(--red); }
 .mf-text .wd.red { color: color-mix(in srgb, var(--red) calc(var(--q) * 100%), #9aa7b8); }
 
 /* map */
-.map-l, .map-r { position: absolute; top: 11svh; margin: 0; font-size: 14px; line-height: 1.4; width: min(260px, 36vw); opacity: clamp(0, var(--p) * 10, 1); }
+.map-l, .map-r { position: absolute; top: 18svh; margin: 0; font-size: 14px; line-height: 1.4; width: min(260px, 36vw); opacity: clamp(0, var(--p) * 10, 1); }
 .map-l { left: 6vw; } .map-r { right: 6vw; }
 .map-label { position: absolute; transform: translate(-50%, 34px); font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
 @media (max-width: 760px) { .map-l { left: 5vw; width: 42vw; } .map-r { right: 5vw; width: 42vw; } .map-label { font-size: 8px; } }
@@ -1460,3 +1460,21 @@ a { color: var(--red); }
 .hero-dot::after { content: ""; position: absolute; inset: -.07em; border-radius: 50%; border: 2px solid var(--red); opacity: 0; animation: dot-ping 2.4s ease-out 2.2s infinite; }
 @keyframes dot-ping { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(2.4); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .hero-dot::after { animation: none; } }
+
+/* ===== One thread: hero dot -> bridge -> paragraph -> dot -> bridge -> map ===== */
+.bridge-rail { transform: translateX(var(--bx, 0px)); }
+.bridge[data-nodot] .bridge-dot { display: none; }
+/* line dropping out of the hero dot, drawn as you scroll */
+.hero-dot::before { content: ""; position: absolute; left: 50%; top: 50%; width: 2px; margin-left: -1px; height: calc(clamp(0, (var(--p) - .2) / .6, 1) * 60svh); background: var(--red); }
+/* line arriving into the paragraph from the bridge above */
+.mf-text { position: relative; }
+.mf-text::before { content: ""; position: absolute; left: var(--in-x, 50%); bottom: 100%; width: 2px; margin-left: -1px; height: 70svh; background: var(--red); transform-origin: top; transform: scaleY(clamp(0, var(--p) * 8, 1)); }
+/* dot ending the paragraph, with its own line dropping to the map */
+.mf-dot { position: relative; display: inline-block; width: .16em; height: .16em; border-radius: 50%; background: var(--red); margin-left: .05em; vertical-align: baseline; opacity: clamp(0, (var(--p) - .6) * 8, 1); }
+.mf-dot::after { content: ""; position: absolute; inset: -.08em; border-radius: 50%; border: 2px solid var(--red); opacity: 0; animation: dot-ping 2.4s ease-out 0s infinite; }
+.mf-dot::before { content: ""; position: absolute; left: 50%; top: 50%; width: 2px; margin-left: -1px; height: calc(clamp(0, (var(--p) - .7) / .3, 1) * 70svh); background: var(--red); }
+@media (prefers-reduced-motion: reduce) { .mf-dot::after { animation: none; } .mf-text::before { transform: none; } }
+.bridge[data-anchor] .bridge-fill { transform: none; }
+/* the map's start dot now sits under the paragraph dot (right side), so both captions stack on the left */
+.map-r { right: auto; left: 6vw; top: calc(18svh + 3em); }
+@media (max-width: 760px) { .map-r { left: 5vw; right: auto; top: calc(18svh + 6.4em); } }

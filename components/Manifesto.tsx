@@ -13,6 +13,7 @@ export default function Manifesto() {
             text="I fix the product data behind online stores: wrong prices, stale stock and broken listings. Every number I deliver traces back to its source."
             red={["traces back to its source"]}
           />
+          <span className="mf-dot" aria-hidden="true" />
         </p>
       </div>
     </section>
