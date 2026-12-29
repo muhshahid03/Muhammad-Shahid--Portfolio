@@ -1,5 +1,6 @@
 import ToolStory from "./ToolStory";
 import { GapChip } from "./Gap";
+import { tc } from "@/lib/titlecase";
 
 const SKILLS: { title: string; text: string; proof: string; gap: string }[] = [
   {
@@ -33,16 +34,14 @@ export default function Skills() {
     <section id="skills" className="section">
       <div className="wrap">
         <div className="section-head">
-          <h2>
-            Skills: the tools I fix it with
-          </h2>
+          <h2>{tc("Skills: the tools I fix it with")}</h2>
           <p>Each skill with the work that proves it.</p>
         </div>
         <ToolStory />
         <div className="skill-grid">
           {SKILLS.map((s) => (
             <div key={s.title} className="skill">
-              <h3>{s.title}</h3>
+              <h3>{tc(s.title ?? "")}</h3>
               <p>{s.text}</p>
               <p className="skill-proof">
                 <strong>Proof:</strong> {s.proof}

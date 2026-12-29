@@ -1304,14 +1304,14 @@ a { color: var(--red); }
 .track { position: relative; --p: 0; }
 .sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .stage { position: absolute; inset: 0; pointer-events: none; }
-.hero.track { height: 250svh; }
-.manifesto.track { height: 280svh; }
-.mapsec.track { height: 320svh; }
+.hero.track { height: 150svh; }
+.manifesto.track { height: 210svh; }
+.mapsec.track { height: 270svh; }
 .lineage.track { height: 520svh; }
 .systems.track { height: 380svh; }
 
 /* the red thread */
-.bridge { display: flex; justify-content: center; height: 18svh; padding: 0; gap: 0; --p: 0; }
+.bridge { display: flex; justify-content: center; height: 7svh; padding: 0; gap: 0; --p: 0; }
 .bridge-rail { position: relative; width: 2px; height: 100%; background: transparent; }
 .bridge-fill { position: absolute; inset: 0; background: var(--red); box-shadow: none; transform-origin: top; transform: scaleY(clamp(0, var(--p), 1)); }
 .bridge-dot { position: absolute; left: -4px; bottom: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--red); opacity: clamp(0, (var(--p) - .85) * 8, 1); }

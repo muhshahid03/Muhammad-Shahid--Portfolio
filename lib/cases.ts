@@ -49,10 +49,10 @@ export const CASES: CaseStudy[] = [
       gap("what the audit found wrong in the raw data, for example duplicate orders or missing states, with counts"),
     ],
     approach: [
-      { title: "Model the data", text: "Connected sales, product, location and review tables into one clean model so every page reads from the same numbers." },
-      { title: "Write the measures", text: "Built DAX measures for sales, units, order status and trends, and checked each total against the source." },
-      { title: "Design the drill-down", text: "Started with a company overview, then state and city performance, then a product grid with tooltips and category shortcuts." },
-      { title: "Add the product page", text: "Built a drill-down page for the top product with a sales timeline, customer reviews and its own KPIs." },
+      { title: "Model the Data", text: "Connected sales, product, location and review tables into one clean model so every page reads from the same numbers." },
+      { title: "Write the Measures", text: "Built DAX measures for sales, units, order status and trends, and checked each total against the source." },
+      { title: "Design the Drill-Down", text: "Started with a company overview, then state and city performance, then a product grid with tooltips and category shortcuts." },
+      { title: "Add the Product Page", text: "Built a drill-down page for the top product with a sales timeline, customer reviews and its own KPIs." },
     ],
     results: [
       "₹89.08M in sales and 120K units analysed in one report.",
@@ -91,10 +91,10 @@ export const CASES: CaseStudy[] = [
       gap("what the audit found wrong in the source data, with counts"),
     ],
     approach: [
-      { title: "Prepare the data", text: "Cleaned and shaped the sales tables in Power Query so every year uses the same product, region and date definitions." },
-      { title: "Measure what matters", text: "Wrote DAX measures for revenue, growth and ranking, to separate top sellers from underperformers." },
-      { title: "Build for each team", text: "Added slicers, drill-throughs and tooltips so each team can filter to its own numbers without a new report." },
-      { title: "Compare supervisors", text: "Added a page that compares supervisors, so performance can be discussed from the same figures." },
+      { title: "Prepare the Data", text: "Cleaned and shaped the sales tables in Power Query so every year uses the same product, region and date definitions." },
+      { title: "Measure What Matters", text: "Wrote DAX measures for revenue, growth and ranking, to separate top sellers from underperformers." },
+      { title: "Build for Each Team", text: "Added slicers, drill-throughs and tooltips so each team can filter to its own numbers without a new report." },
+      { title: "Compare Supervisors", text: "Added a page that compares supervisors, so performance can be discussed from the same figures." },
     ],
     results: [
       "Revenue trends, top and bottom products, regional breakdowns and supervisor comparison in one interactive report.",

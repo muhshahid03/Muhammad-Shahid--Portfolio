@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { tc } from "@/lib/titlecase";
 
 interface N {
   id: string;
@@ -97,9 +98,7 @@ export default function AskGraph() {
     <section id="ask" className="section">
       <div className="wrap">
         <div className="section-head">
-          <h2>
-            Ask your catalogue a question
-          </h2>
+          <h2>{tc("Ask your catalogue a question")}</h2>
           <p>Pick a question. The answer walks the same path through the data that I would walk to fix it.</p>
         </div>
         <div className="ask-grid">

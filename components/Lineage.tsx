@@ -2,14 +2,15 @@
 
 import type { CSSProperties } from "react";
 import { useScrollVar } from "./useScrollVar";
+import { tc } from "@/lib/titlecase";
 
 /** One price, traced down to the row it came from. Sample values: 14.20 x 1.76 = 24.99. */
 const LEVELS = [
-  { tag: "Listing", name: "Amazon listing", sub: "SKU PS-10482", big: "$24.99", k: "Price shown to shoppers", head: "Every price has a source.", text: "Start at the number a shopper sees on Amazon. Nothing on this page is a dead end." },
-  { tag: "Rule", name: "Pricing rule", sub: "Markup 1.76", big: "$14.20 x 1.76", k: "Vendor cost times markup", head: "Different channels. Same rule.", text: "The same markup rule feeds Amazon, eBay and Walmart, so one change reaches every channel." },
-  { tag: "Check", name: "Competitor check", sub: "Lowest $25.49", big: "$25.49", k: "Lowest competitor price", head: "Priced against the market.", text: "Each price is compared with competitors, so it stays under the market without selling at a loss." },
-  { tag: "Cost", name: "Vendor cost", sub: "Updated 2 days ago", big: "$14.20", k: "Cost from the vendor list", head: "Costs stay current.", text: "Vendor costs are refreshed from each price list, so a price is never built on old data." },
-  { tag: "Source", name: "Source row", sub: "vendor_prices.csv", big: "Row 18,204", k: "Imported as it was received", head: "Every number leads back to the original record.", text: "Open the exact row in the vendor file. Nothing is rounded, merged or changed on the way." },
+  { tag: "Listing", name: "Amazon listing", sub: "SKU PS-10482", big: "$24.99", k: "Price shown to shoppers", head: "Every Price Has a Source.", text: "Start at the number a shopper sees on Amazon. Nothing on this page is a dead end." },
+  { tag: "Rule", name: "Pricing rule", sub: "Markup 1.76", big: "$14.20 x 1.76", k: "Vendor cost times markup", head: "Different Channels. Same Rule.", text: "The same markup rule feeds Amazon, eBay and Walmart, so one change reaches every channel." },
+  { tag: "Check", name: "Competitor check", sub: "Lowest $25.49", big: "$25.49", k: "Lowest competitor price", head: "Priced Against the Market.", text: "Each price is compared with competitors, so it stays under the market without selling at a loss." },
+  { tag: "Cost", name: "Vendor cost", sub: "Updated 2 days ago", big: "$14.20", k: "Cost from the vendor list", head: "Costs Stay Current.", text: "Vendor costs are refreshed from each price list, so a price is never built on old data." },
+  { tag: "Source", name: "Source row", sub: "vendor_prices.csv", big: "Row 18,204", k: "Imported as it was received", head: "Every Number Leads Back to the Original Record.", text: "Open the exact row in the vendor file. Nothing is rounded, merged or changed on the way." },
 ];
 
 export default function Lineage() {
@@ -20,9 +21,9 @@ export default function Lineage() {
     <section id="lineage" className="lineage track" ref={ref} aria-label="Every price has an address">
       <div className="sticky">
         <h2 className="big-h">
-          Every price
+          Every Price
           <br />
-          has an address.
+          Has an Address.
         </h2>
         <div className="ln-tilt">
           <div className="win ln-win" role="img" aria-label="A price traced through five levels to its source row">
@@ -59,7 +60,7 @@ export default function Lineage() {
               <p className="ln-n">
                 {i + 1} / {n}
               </p>
-              <h3>{l.head}</h3>
+              <h3>{tc(l.head ?? "")}</h3>
               <p>{l.text}</p>
             </div>
           ))}

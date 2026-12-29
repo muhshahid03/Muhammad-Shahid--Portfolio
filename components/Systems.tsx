@@ -16,8 +16,8 @@ export default function Systems() {
   return (
     <section id="process" className="systems track" ref={ref} aria-label="I start where spreadsheets stop">
       <div className="sticky">
-        <h2 className="sys-h" aria-label="I start where spreadsheets stop.">
-          <Words text="I start where spreadsheets stop." />
+        <h2 className="sys-h" aria-label="I Start Where Spreadsheets Stop.">
+          <Words text="I Start Where Spreadsheets Stop." />
         </h2>
         <p className="sys-side">
           Product data lives in vendor files, order systems and marketplace exports. I turn it into one living catalogue.

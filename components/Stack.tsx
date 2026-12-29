@@ -1,3 +1,4 @@
+import { tc } from "@/lib/titlecase";
 const IN = ["Amazon", "eBay", "Walmart", "Shopify", "B2B platforms", "Excel and Google Sheets", "Power BI"];
 const OUT = [
   "Your prices, traced to the row",
@@ -10,7 +11,7 @@ export default function Stack() {
   return (
     <section id="stack" className="section stack">
       <div className="wrap">
-        <h2 className="mid-h">Plugs into the stack you already run</h2>
+        <h2 className="mid-h">{tc("Plugs into the stack you already run")}</h2>
         <div className="stack-grid">
           <ul className="stack-in" aria-label="Connects to">
             <li className="stack-k">Connects to</li>

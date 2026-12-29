@@ -3,6 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { matchesTags } from "@/lib/data";
 import { SHOW_GAPS, gap, isGap, type GapItem } from "./Gap";
+import { tc } from "@/lib/titlecase";
 
 interface Job {
   when: string;
@@ -71,7 +72,7 @@ function JobCard({ job, filter, index }: { job: Job; filter: string; index: numb
       <p className="when">{job.when}</p>
       <div className="job-body">
         <div className="job-head">
-          <h3>{job.title}</h3>
+          <h3>{tc(job.title ?? "")}</h3>
           <button type="button" className="job-toggle" aria-expanded={!closed} onClick={() => setClosed((c) => !c)}>
             {closed ? "Show details" : "Hide details"}
           </button>
@@ -114,9 +115,7 @@ export default function Experience() {
     <section id="experience" className="section">
       <div className="wrap">
         <div className="section-head">
-          <h2>
-            Experience: where I learned it
-          </h2>
+          <h2>{tc("Experience: where I learned it")}</h2>
           <p>For each role: the problem I was there to solve, what I did, and what it changed for the business.</p>
         </div>
         <div className="filters" role="group" aria-label="Highlight roles by tool" data-filter-target="jobs">

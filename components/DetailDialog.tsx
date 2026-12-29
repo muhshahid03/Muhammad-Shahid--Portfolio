@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from "react";
+import { tc } from "@/lib/titlecase";
 
 export interface DetailData {
   title: string;
@@ -47,7 +48,7 @@ export function DetailProvider({ children }: { children: ReactNode }) {
           <p className="d-tags" id="d-tags">
             {data?.tags.map((t) => <span key={t}>{t}</span>)}
           </p>
-          <h2 id="d-title">{data?.title}</h2>
+          <h2 id="d-title">{tc(data?.title ?? "")}</h2>
           {data && (
             <Image
               id="d-img"

@@ -4,6 +4,7 @@ import { startTransition, useActionState, useEffect, useRef, useState, type Form
 import { sendContact, type ContactState } from "@/app/actions/contact";
 import { EMAIL, LINKS } from "@/lib/data";
 import { FileIcon, MailIcon, PinIcon, WhatsAppIcon } from "./icons";
+import { tc } from "@/lib/titlecase";
 
 /** Copy button in the contact list. */
 function CopyButton({ text }: { text: string }) {
@@ -95,14 +96,12 @@ export default function Contact() {
     <section id="contact" className="section">
       <div className="wrap">
         <div className="section-head">
-          <h2>
-            Contact: your move
-          </h2>
+          <h2>{tc("Contact: your move")}</h2>
           <p>Two fields, one click. I reply by email, usually within a day.</p>
         </div>
         <div className="contact2">
           <form ref={formRef} className="cform" id="cform" noValidate onSubmit={onSubmit} aria-busy={pending}>
-            <h3>Send me one line about your store</h3>
+            <h3>{tc("Send me one line about your store")}</h3>
             {/* Honeypot: hidden from people, filled in by spam bots. The name and label are deliberately
                 meaningless so browser autofill (which fills "company", "website", "phone"…) leaves it empty. */}
             <div className="hp" aria-hidden="true">

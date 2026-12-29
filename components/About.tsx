@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { CheckIcon } from "./icons";
+import { tc } from "@/lib/titlecase";
 
 const CHECKS = [
   { cls: "c-green", text: "Excel and Power BI for Dashboards and Reporting" },
@@ -20,13 +21,11 @@ export default function About() {
     <section id="about" className="section alt">
       <div className="wrap">
         <div className="section-head">
-          <h2>
-            Someone has to own the data
-          </h2>
+          <h2>{tc("Someone has to own the data")}</h2>
         </div>
         <div className="about2">
           <div className="about-left">
-            <h3 className="about-title">Accurate catalogue data is what online sales run on</h3>
+            <h3 className="about-title">{tc("Accurate catalogue data is what online sales run on")}</h3>
             <p>
               When a price is wrong, stock is out of date or a listing is half-finished, the sale is lost or the order
               goes wrong. I work with that data every day: I compare vendor products with competitors, set prices with

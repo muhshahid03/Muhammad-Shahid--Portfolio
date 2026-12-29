@@ -1,3 +1,4 @@
+import { tc } from "@/lib/titlecase";
 
 const CARDS = [
   { k: "Product", t: "One record per product. Price, quantity, title and listing fields live on that record, so there is one version of the truth." },
@@ -11,16 +12,14 @@ export default function Architecture() {
     <section id="structure" className="section alt">
       <div className="wrap">
         <div className="section-head">
-          <h2>
-            How I organise a catalogue
-          </h2>
+          <h2>{tc("How I organise a catalogue")}</h2>
           <p>Four ideas hold every catalogue I work on together.</p>
         </div>
         <div className="arch-grid">
           {CARDS.map((c, i) => (
             <div key={c.k} className="card arch-card">
               <p className="arch-no">0{i + 1}</p>
-              <h3>{c.k}</h3>
+              <h3>{tc(c.k ?? "")}</h3>
               <p>{c.t}</p>
             </div>
           ))}

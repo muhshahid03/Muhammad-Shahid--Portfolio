@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useInView } from "./useInView";
+import { tc } from "@/lib/titlecase";
 
 /* ---------- helpers ---------- */
 
@@ -470,7 +471,7 @@ export default function ToolStory() {
   return (
     <div className="story">
       <div className="story-head">
-        <h3>From messy data to a decision</h3>
+        <h3>{tc("From messy data to a decision")}</h3>
         <p>
           A typical workflow in five steps, with the real code I write. The numbers here are illustrative sample data, not
           client data.
@@ -480,7 +481,7 @@ export default function ToolStory() {
         <article className="story-step" key={c.no}>
           <div className="story-copy">
             <span className="story-no">{c.no}</span>
-            <h4>{c.title}</h4>
+            <h4>{tc(c.title ?? "")}</h4>
             <p>{c.text}</p>
           </div>
           <div className="story-visual">{c.node}</div>

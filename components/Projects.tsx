@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { CASES } from "@/lib/cases";
+import { tc } from "@/lib/titlecase";
 
 export default function Projects() {
   const [i, setI] = useState(0);
@@ -12,9 +13,7 @@ export default function Projects() {
     <section id="projects" className="section alt">
       <div className="wrap">
         <div className="section-head">
-          <h2>
-            The proof
-          </h2>
+          <h2>{tc("The proof")}</h2>
           <p>Pick a project. Each shows the before, the after, and how one number traces back to its source.</p>
         </div>
         <div className="tabs" role="tablist" aria-label="Case studies">
@@ -49,7 +48,7 @@ export default function Projects() {
               )}
             </div>
             <div className="case-info">
-              <h3>{c.title}</h3>
+              <h3>{tc(c.title ?? "")}</h3>
               <div className="ba">
                 <div>
                   <p className="ba-k">Before</p>

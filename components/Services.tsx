@@ -1,4 +1,5 @@
 import { GapChip } from "./Gap";
+import { tc } from "@/lib/titlecase";
 
 const SERVICES = [
   {
@@ -56,16 +57,14 @@ export default function Services() {
     <section id="services" className="section">
       <div className="wrap">
         <div className="section-head">
-          <h2>
-            What I can do for you
-          </h2>
+          <h2>{tc("What I can do for you")}</h2>
           <p>Four services, each with the work that backs it up. Online sellers first, then anyone with messy data.</p>
         </div>
 
         <div className="svc-grid">
           {SERVICES.map((s) => (
             <article key={s.title} className="svc">
-              <h3>{s.title}</h3>
+              <h3>{tc(s.title ?? "")}</h3>
               <p>{s.text}</p>
               <ul className="tag-row">
                 {s.tags.map((t) => (
@@ -88,7 +87,7 @@ export default function Services() {
 
         <div className="svc-meta">
           <div>
-            <h3>What you receive</h3>
+            <h3>{tc("What you receive")}</h3>
             <ul className="tag-row">
               {RECEIVE.map((r) => (
                 <li key={r}>{r}</li>
@@ -96,7 +95,7 @@ export default function Services() {
             </ul>
           </div>
           <div>
-            <h3>Who it is for</h3>
+            <h3>{tc("Who it is for")}</h3>
             <ul className="svc-list">
               {FOR.map((f) => (
                 <li key={f}>{f}</li>
@@ -106,7 +105,7 @@ export default function Services() {
         </div>
 
         <div className="cta-band">
-          <h3>Ready to start a project?</h3>
+          <h3>{tc("Ready to start a project?")}</h3>
           <p>Tell me what you need and I will reply with a plan and a realistic timeline.</p>
           <div className="cta-row">
             <a className="btn primary" href="#contact">
